@@ -1,0 +1,8 @@
+- [Home](https://github.com/microsoft/vscode-java-pack/wiki)
+- Test Plan
+    - [Java Language Server]()
+    - [Java Debugger]()
+    - [Java Test Runner](https://github.com/microsoft/vscode-java-pack/wiki/Java-Test-Runner)
+    - [Maven for Java]()
+    - [Java Dependency Viewer]()
+    - [Visual Studio IntelliCode]()
