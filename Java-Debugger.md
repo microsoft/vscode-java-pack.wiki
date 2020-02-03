@@ -291,7 +291,7 @@
 1. Open project `14.encoding` in vscode.
 2. Add a breakpoint at line11
 3. Follow gif to do similar steps to verify filter function.
-![stepfilters](images/DebuggerforJava/stepfilters.gif)
+![stepfilters](https://github.com/microsoft/vscode-java-debug/blob/master/images/docs/34507770-69597114-f074-11e7-8f32-027ad1d7a4fd.gif)
 
 ## Hot Code Replace
 - Manually trigger hot code replace
@@ -357,7 +357,7 @@
 1. set conditional breakpoint on line 11  with condition `i == 1000`, F5 and wait the breakpoint to be hit
 1. verify i equals 1000 in variable window.
 1. F5 and wait for program to exit.
-![java-conditional-bp-demo](images/DebuggerforJava/conditionalbp.gif)
+![java-conditional-bp-demo](https://github.com/microsoft/vscode-java-debug/blob/master/images/docs/37269785-0ffef8e6-2607-11e8-955f-93548ad5a0ad.gif)
 1. Set conditional breakpoint on line 12  with condition `i.toString()`, 
 1. Press F5, wait the breakpoint to be hit and pop out an error message: `Breakpoint condition 'i.toString()' error: Cannot invoke toString() on the primitive type int`
 1. F5 and wait for program to exit.
@@ -432,7 +432,7 @@
 1. Open a project in vscode, and add a logpoint. The log message is the simple text message. If you want to print the expression, you need wrap it with a curly bracket `{javaExpression}`.
 2.  Launch java debugger and continue your program.
 3. When the logpoint code branch is hit, it just log the message to the console and doesn't stop your program.
-![logpoint](images/DebuggerforJava/logpoint.gif)
+![logpoint](https://github.com/microsoft/vscode-java-debug/blob/master/images/docs/41949312-77627a40-79f3-11e8-9fd2-def4fa06e28d.gif)
 
 
 ## Start without debugging
@@ -497,7 +497,7 @@
     ```
 4. Make a BP at the last statement of main method and press F5
 5. Verify the variables should be like this:<br>
-![args](images/DebuggerforJava/args.PNG)
+![args](https://github.com/microsoft/vscode-java-debug/blob/master/images/docs/args.PNG)
 
 ## Classpath shortener for long classpath project
 1. Open `longclasspath` project in VS Code.
