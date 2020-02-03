@@ -478,8 +478,8 @@
     ```
 3. Make a BP at line one of main method, Keep ArgsTest.java open and press `F5` to start.
 3. Verify the `args` has the values:
-    -  "C:\Users\andxu\AppData\Local\Programs\Microsoft VS Code\Code.exe"
-    -  "C:\Users\andxu\AppData\Roaming"
+    -  "C:\Users\xxx\AppData\Local\Programs\Microsoft VS Code\Code.exe"
+    -  "C:\Users\xxx\AppData\Roaming"
     -  ". java"
     -  "17.argstest"
 
