@@ -68,9 +68,24 @@
 4. In the Test.java file,  make sure the editing experience is correctly working including diagnostics, code completion and code action.
 
 ## Third-party plugin compatibility
-1. Install the latest version of `Visual Studio IntelliCode`, make sure auto completion works well.
-2. Install the latest version of `Java Test Runner`, make sure the code lens, test explorer, test status bar and test report work well.
-3. Install the latest version of `Debugger for Java`,verify debugging works well include maven, gradle, single file, mult and encoding project.
-4. Install the latest version of `Maven for Java`, verify the feature of `Resovle unknown type` can works well.
-5. Install the latest version of `Java Dependency Viewer`, Verify that the main features of the plugin are fine.
-6. Install the latest version of `Checkstyle for Java`, Verify that the plugin is not affected by vscode java and causes abnormal functions.
+### Visual Studio IntelliCode
+- Make sure auto completion works well.
+
+### Debugger for Java
+- Can start debug sessions for the following projects:
+  - Maven
+  - Gradle
+  - Standalone (invisible)
+  - Multi-Root
+  - Encoding
+
+### Java Test Runner
+- Can run tests from Code Lens
+- Can run tests from Test Explorer
+
+### Maven for Java
+- The feature: `Resovle unknown type` works well
+
+### Java Dependency Viewer
+- Explorer can show correctly
+- Can manage the dependencies for the standalone (invisible) project
