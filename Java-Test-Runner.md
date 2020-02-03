@@ -128,23 +128,3 @@ The following projects can be used **(but not limited to)**:
   - org.testng.annotations.Test
 
   > Note: JUnit's Assume failure should show as skipped with the exception stacktrace in report.
-
-## Telemetry 
-1. Set local logs location by environment variables
-   - Windows: `VSCODE_LOGS = <your log folder path>`
-   - MacOS/Linux: `export VSCODE_LOGS = <your log folder path>`
-2. Start VSCode by command `code --verbose` under the log folder
-3. Do operations and verify:
-   - There is a log file: `shengchen.vscode-test-runner.txt` in the log folder.
-   - There are telemetry data in the file.
-   - Include the following operations:
-     - java.test.explorer.run
-     - java.test.explorer.debug
-     - java.test.explorer.refresh
-     - java.test.open.document
-     - java.test.run
-     - java.test.debug
-     - java.test.show.report
-     - java.test.show.output
-     - java.test.open.log
-     - java.test.config.migrate
