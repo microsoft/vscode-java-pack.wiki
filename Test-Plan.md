@@ -90,5 +90,11 @@ Open the project: https://github.com/junit-team/junit5-samples/tree/master/junit
 - The feature: `Resovle unknown type` works well
 
 ### Java Dependency Viewer
-- Explorer can show correctly
-- Can manage the dependencies for the standalone (invisible) project
+Open the project: https://github.com/junit-team/junit5-samples/tree/master/junit5-migration-maven
+- The dependency explorer can show:
+  - Sources
+  - JDK libraries
+  - Maven Dependencies
+
+Open the project: https://github.com/bsaby/invisble-project
+- The libraries could be added/removed by clicking buttons in the dependency explorer's `Referenced Libraries` node.
