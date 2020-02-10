@@ -80,8 +80,11 @@
   - Encoding
 
 ### Java Test Runner
-- Can run tests from Code Lens
-- Can run tests from Test Explorer
+Open the project: https://github.com/junit-team/junit5-samples/tree/master/junit5-migration-maven
+1. The test explorer can show test case.
+2. Can run the test cases by clicking `Run All` in test explorer
+3. Open a Java test file, the Code Lens could show above each test cases
+4. Can run the test cases by clicking the `Run Test` Code Lens
 
 ### Maven for Java
 - The feature: `Resovle unknown type` works well
