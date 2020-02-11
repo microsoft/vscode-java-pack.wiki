@@ -72,12 +72,16 @@
 - Make sure auto completion works well.
 
 ### Debugger for Java
-- Can start debug sessions for the following projects:
-  - Maven
+- Can start debug sessions for the following projects. Should verify if the breakpoint is hit and program output is as expected.
+  - Maven (https://github.com/spring-projects/spring-petclinic)
   - Gradle
-  - Standalone (invisible)
-  - Multi-Root
-  - Encoding
+    - Run https://github.com/eclipse/eclipse.jdt.ls/tree/master/org.eclipse.jdt.ls.tests/projects/gradle/simple-gradle against JDK8
+    - Run https://github.com/eclipse/eclipse.jdt.ls/tree/master/org.eclipse.jdt.ls.tests/projects/gradle/gradle-13 against the latest JDK 
+  - Single Folder project
+    - Open the project https://github.com/testforstephen/singlefolderdemo
+    - Should Run & Debug LucenceTest against both JDK 8 and the latest JDK version.
+    - Should Run & Debug Java13Feature against the latest JDK version (JDK13 and above).
+  - Encoding (https://github.com/microsoft/vscode-java-debug/tree/master/testprojects/14.encoding)
 
 ### Java Test Runner
 Open the project: https://github.com/junit-team/junit5-samples/tree/master/junit5-migration-maven
