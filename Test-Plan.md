@@ -100,5 +100,6 @@ Open the project: https://github.com/junit-team/junit5-samples/tree/master/junit
   - JDK libraries
   - Maven Dependencies
 
-Open the project: https://github.com/bsaby/invisble-project
+Open the project: https://github.com/jdneo/invisble-project
 - The libraries could be added/removed by clicking buttons in the dependency explorer's `Referenced Libraries` node.
+- After adding the folder `test-lib` into the referenced libraries, the compilation errors should disappear.
