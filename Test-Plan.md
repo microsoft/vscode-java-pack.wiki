@@ -68,8 +68,175 @@
 4. In the Test.java file,  make sure the editing experience is correctly working including diagnostics, code completion and code action.
 
 ## Third-party plugin compatibility
+
 ### Visual Studio IntelliCode
-- Make sure auto completion works well.
+Open a Java project in VS Code, input the code snippet in each test case, and verify whether the completion works as expected.
+
+▮ - Cursor position
+
+#### Should show static methods.
+* Steps 
+  ```java
+  String.▮
+  ```
+
+* Expected
+  
+  Static members are listed, likely with starred items on top of the list. 
+
+#### Should include parameters in method completion. 
+* Steps 
+  
+  ```java
+  String a = “”;
+  a.▮
+  ```
+  Select an item, e.g. `equals(anObject)`.
+
+* Expected
+  
+  The code is completed with parameters, the first parameter is selected, as the following:
+  ```java
+  String a = "";
+  a.equals(anObject▮)
+  ```
+
+#### Should complete package name as before.
+* Steps
+  
+  ```java
+  import java.▮
+  ```
+* Expected
+  
+  Packages are listed in alphabetical order.
+
+#### Should work well with method chaining.
+* Steps
+  
+  ```java
+  import java.util.Arrays;
+  
+  ...
+  
+  Arrays.asList("a", "b").▮
+  ```
+  
+* Expected
+  
+  Completion items are listed, with starred items on the top.
+
+#### Correct icons
+* Steps
+  
+  Write some simple code, e.g. 
+  ```java
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class DemoApplication {
+      public static void main(String[] args) {
+          String message = String.join(" ", args);
+          System.out.println(message);
+          List<String> stringList = new ArrayList<>();
+          stringList.add(message);
+      }
+  }
+  ```
+
+* Expected
+  
+  Icons of completion items should be correct. e.g `java.util.ArrayList` should have the package icon, `String` should have the class icon, `join` should have the method icon.
+
+#### In if conditional
+
+* Steps
+  
+  In a simple application, write following code:
+  
+  a)
+  ```java
+  String a = "";
+  a.▮
+  ```
+  
+  b)
+  ```java
+  String a = "";
+  if (a.▮)
+  ```
+* Expected
+  
+  a) and b) should have **different** recommedations.
+
+#### Recommedation comes only from previous two invocations.
+
+* Steps
+  
+  In a simple application, write following code:
+
+  a)
+  ```java
+  String a = "[a,b,c]";
+  if (a.startsWith("[") && a.endsWith("]")) {
+    a.▮
+  }
+  ```
+
+  b)
+  ```java
+  String a = "[a,b,c]";
+  
+  if (a.contains(",")) {
+    String[] arr = a.split(",");
+    System.out.println(String.join("\n", arr));
+  }
+
+  if (a.startsWith("[") && a.endsWith("]")) {
+    a.▮
+  }
+  ```
+
+  c)
+  ```java
+  String a = "[a,b,c]";
+  
+  if (a.startsWith("[") && a.endsWith("]")) {
+    a.▮
+  }
+  
+  if (a.contains(",")) {
+    String[] arr = a.split(",");
+    System.out.println(String.join("\n", arr));
+  }
+  ```
+* Expected
+  
+  a) b) and c)should have the **same** recommendations.
+
+#### static snippets are correctly resolved.
+
+* Steps
+
+  Create a new .java file, e.g. `HelloWorld.java`.
+  ```java
+  class▮
+  ```
+  From the completion item list, select the one of the type "Snippet".
+
+* Expected
+
+  It should generate following code according to the package.
+
+  ```java
+  /**
+  * HelloWorld
+  */
+  public class HelloWorld {
+
+      ▮
+  }
+  ```
 
 ### Debugger for Java
 - Can start debug sessions for the following projects. Should verify if the breakpoint is hit and program output is as expected.
