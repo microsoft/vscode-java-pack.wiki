@@ -258,7 +258,22 @@ Open the project: https://github.com/junit-team/junit5-samples/tree/master/junit
 4. Can run the test cases by clicking the `Run Test` Code Lens
 
 ### Maven for Java
-- The feature: `Resovle unknown type` works well
+Open a Maven project in VS Code, and open a .java file. In body of a function, type below statements.
+```java
+Gson gson;
+```  
+
+```java
+StringUtils.capitalize("abc");
+```
+
+Check if:
+- When hovering on the classname, "Resolve unknown type" action is shown.
+- When open Code Actions, "Resolve unknown type" is in the list. 
+- By clicking "Resolve unknown type", following the instructions, it can
+  - add related dependency into pom.xml
+  - add related import statement into the .java file 
+
 
 ### Java Dependency Viewer
 Open the project: https://github.com/junit-team/junit5-samples/tree/master/junit5-migration-maven
