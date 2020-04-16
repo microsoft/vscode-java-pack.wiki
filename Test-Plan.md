@@ -242,8 +242,8 @@ Open a Java project in VS Code, input the code snippet in each test case, and ve
 - Can start debug sessions for the following projects. Should verify if the breakpoint is hit and program output is as expected.
   - Maven (https://github.com/spring-projects/spring-petclinic)
   - Gradle
-    - Run https://github.com/eclipse/eclipse.jdt.ls/tree/master/org.eclipse.jdt.ls.tests/projects/gradle/simple-gradle against JDK8
-    - Run https://github.com/eclipse/eclipse.jdt.ls/tree/master/org.eclipse.jdt.ls.tests/projects/gradle/gradle-13 against the latest JDK 
+    - Open https://github.com/eclipse/eclipse.jdt.ls/tree/master/org.eclipse.jdt.ls.tests/projects/gradle/simple-gradle, create a main class with main method, and then run it against JDK8
+    - Open https://github.com/eclipse/eclipse.jdt.ls/tree/master/org.eclipse.jdt.ls.tests/projects/gradle/gradle-13, change the main method declaration in `Foo.java` to "public static **void** main(String[] args)", and then run it against the latest JDK 
   - Single Folder project
     - Open the project https://github.com/testforstephen/singlefolderdemo
     - Should Run & Debug LucenceTest against both JDK 8 and the latest JDK version.
