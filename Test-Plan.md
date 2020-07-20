@@ -22,15 +22,19 @@
 
 	}
 	```
-3. Click the remain error in the diagnostic window, the code action icon should pop up both on the problems view and the side bar of the editor. Select the code action of `Create method 'call()' in type 'Foo'` to fix the error.
-4. Save all the files, and invoke VSCode command `Java: Force Java compilation`. There should be no errors.
-5. Typing the following file of code into the `App.main` method, the completion should work for File and there should be two errors in the problem view.
+4. Click the remain error in the diagnostic window, the code action icon should pop up both on the problems view and the side bar of the editor. Select the code action of `Create method 'call()' in type 'Foo'` to fix the error.
+5. Save all the files, and invoke VSCode command `Java: Force Java compilation`. There should be no errors.
+6. Typing the following file of code into the `App.main` method, the completion should work for File and there should be two errors in the problem view.
 	```java
 	File f = new File("demo.txt");
 	```
-6. Organize Imports:
+7. Organize Imports:
 	- Invoke the context menu command `Source Action...` ==> `Organize Imports`, there should be only one warning remains in the problem view.
 	- You also can type F1 -> `Organize Imports`, it should have the same result.
+8. Verify Rename feature:
+    - Rename from the editor context menu: Open Foo.java file, select the definition of class `Foo`, right click and run "**Rename Symbol**" menu to rename it to `FooNew`. Verify that all appearance of the `Foo` symbol in both Bar.java and Foo.java files are updated to `FooNew`.
+    - Rename from File Explorer: Find the previously renamed file FooNew.java in the File Explorer, right click it and run "**Rename**" menu to rename it to `Foo`. Verify that all appearances of the `FooNew` symbols in both Bar.java and FooNew.java files are updated back to `Foo`.
+
 
 ## Maven
  1. Open https://github.com/redhat-developer/vscode-java/tree/master/test/resources/projects/maven/salut.
