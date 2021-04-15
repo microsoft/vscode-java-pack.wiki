@@ -289,3 +289,10 @@ Open the project: https://github.com/junit-team/junit5-samples/tree/master/junit
 Open the project: https://github.com/jdneo/invisble-project
 - The libraries could be added/removed by clicking buttons in the dependency explorer's `Referenced Libraries` node.
 - After adding the folder `test-lib` into the referenced libraries, the compilation errors should disappear.
+
+### Java Extension Pack
+Trigger the command `Java: Configure Classpath`. Two possible view will appear:
+1. A classpath configuration webview.
+  - Can configure source paths, output path, and referenced libraries for unmanaged folder.
+  - Can view above components for projects with build tools.
+2. Native VS Code setting page, side with a document.
