@@ -30,13 +30,14 @@ Jupyter Notebook is an open-source web application that allows you to create and
 1. To create a new notebook open the command palette ( **Windows: Ctrl + Shift + P; macOS: Command + Shift + P** ) and select the command &quot; **Jupyter: Create New Blank Jupyter** Notebook&quot;
 
 2. Select **Java** as kernel by clicking on the kernel picker in the bottom right of the status bar **OR** by invoking the &quot; **Notebook: Select Notebook Kernel**&quot; command.
+
 ![Picture1](https://user-images.githubusercontent.com/54611965/117531870-51eaa280-b017-11eb-9224-296236ae4c1d.png)
 
 3. Change the cell language to **Java** by clicking the language picker **OR** by invoking the &quot; **Notebook: Change Cell Language**&quot; command.
+
 ![Picture2](https://user-images.githubusercontent.com/54611965/117531929-8d856c80-b017-11eb-8fcd-ffee27788780.png)
 
 4. Type &#39;**System.out.println(&quot;Hello, Java&quot;);**&#39; and click run. You should see &quot;Hello, Java&quot; is printed out below your code.
-![Picture3](https://user-images.githubusercontent.com/54611965/117531960-b0b01c00-b017-11eb-9e64-c9636bdf9d35.png)
 
 **Step 5.** Happy coding with Jupyter!
 
