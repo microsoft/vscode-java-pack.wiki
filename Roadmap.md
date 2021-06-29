@@ -30,5 +30,8 @@ Legend of annotations:
 - [x] Enable Java 16 in Remote containers microsoft/vscode-dev-containers#886
 - [ ] Enable Spring extensions in Remote containers
 
+## Security
+- [x] Support Trusted Workspaces 
+
 ## Exploration
 - [ ] Investigate how VS Code can support virtual threads (Project Loom)
