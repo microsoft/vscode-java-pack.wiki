@@ -27,7 +27,7 @@ Legend of annotations:
 - [ ] Support coverage by adopting new Test APIs from VS Code
 
 ## Remote Development/GitHub Codespaces
-- [ ] Enable Java 16 in Remote containers
+- [x] Enable Java 16 in Remote containers microsoft/vscode-dev-containers#886
 - [ ] Enable Spring extensions in Remote containers
 
 ## Exploration
