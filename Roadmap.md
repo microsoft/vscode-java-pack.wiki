@@ -23,7 +23,7 @@ Legend of annotations:
 - [ ] Gradle extension to support authoring Gradle files and managing tasks
 
 ## Test
-- [ ] 🏃‍♂️ New UX - Adopt new Test APIs from VS Code
+- [x] New UX - Adopt new Test APIs from VS Code
 - [ ] Support coverage by adopting new Test APIs from VS Code
 
 ## Remote Development/GitHub Codespaces
