@@ -252,7 +252,7 @@ Open a Java project in VS Code, input the code snippet in each test case, and ve
     - Open the project https://github.com/testforstephen/singlefolderdemo
     - Should Run & Debug LucenceTest against both JDK 8 and the latest JDK version.
     - Should Run & Debug Java13Feature against the latest JDK version (JDK13 and above).
-  - Encoding (https://github.com/microsoft/vscode-java-debug/tree/master/testprojects/14.encoding)
+  - Encoding (https://github.com/microsoft/vscode-java-debug/tree/test_samples/testprojects/14.encoding)
 
 ### Java Test Runner
 Open the project: https://github.com/junit-team/junit5-samples/tree/master/junit5-migration-maven
