@@ -71,6 +71,11 @@
 3. Type code snippet `class` to generate the class body, type `main` to generate the main methods.
 4. In the Test.java file,  make sure the editing experience is correctly working including diagnostics, code completion and code action.
 
+## Fresh import - Verify if the project import works when importing a fresh maven/gradle repo.
+1. Clone https://github.com/spring-projects/spring-petclinic to an empty directory, and then open the new project in VS Code. Check LS status bar is :thumbsup: and basic language features such as completion works.
+2. Clone https://github.com/spring-guides/gs-spring-boot to an empty directory, and then open the new project `gs-spring-boot/complete` in VS Code. Check LS status bar is :thumbsup: and basic language features such as completion works.
+
+
 ## Third-party plugin compatibility
 
 ### Visual Studio IntelliCode
