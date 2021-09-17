@@ -29,6 +29,7 @@ Legend of annotations:
 ## Remote Development/GitHub Codespaces
 - [x] Enable Java 16 in Remote containers microsoft/vscode-dev-containers#886
 - [x] Enable Spring extensions in Remote containers
+      https://springone.io/2021/sessions/from-zero-to-spring-boot-hero-with-github-codespaces
 
 ## Security
 - [x] Support Trusted Workspaces 
