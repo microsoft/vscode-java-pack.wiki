@@ -16,11 +16,11 @@ Legend of annotations:
 
 ## Fundamentals
 - [ ] Improve the capability of handling large projects
-- [ ] Improve the capability of importing projects with complicated structures
-- [ ] Improve the code completion performance
+- [ ] :runner: Improve the capability of importing projects with complicated structures
+- [ ] :runner: Improve the code completion performance
 
 ## Build Tools
-- [ ] Gradle extension to support authoring Gradle files and managing tasks
+- [ ] :runner: Gradle extension to support authoring Gradle files and managing tasks
 
 ## Test
 - [x] New UX - Adopt new Test APIs from VS Code
@@ -28,7 +28,7 @@ Legend of annotations:
 
 ## Remote Development/GitHub Codespaces
 - [x] Enable Java 16 in Remote containers microsoft/vscode-dev-containers#886
-- [ ] Enable Spring extensions in Remote containers
+- [x] Enable Spring extensions in Remote containers
 
 ## Security
 - [x] Support Trusted Workspaces 
