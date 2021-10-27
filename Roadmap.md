@@ -17,10 +17,10 @@ Legend of annotations:
 ## Fundamentals
 - [ ] Improve the capability of handling large projects
 - [ ] :runner: Improve the capability of importing projects with complicated structures
-- [ ] :runner: Improve the code completion performance
+- [x] :runner: Improve the code completion performance
 
 ## Build Tools
-- [ ] :runner: Gradle extension to support authoring Gradle files and managing tasks
+- [x] :runner: Gradle extension to support authoring Gradle files and managing tasks
 
 ## Test
 - [x] New UX - Adopt new Test APIs from VS Code
