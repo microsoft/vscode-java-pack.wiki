@@ -17,10 +17,11 @@ Legend of annotations:
 ## Fundamentals
 - [ ] Improve the capability of handling large projects
 - [ ] :runner: Improve the capability of importing projects with complicated structures
-- [x] :runner: Improve the code completion performance
+- [x] Improve the code completion performance
+- [x] 💪 Stop generating accessory files when loading projects [redhat-developer/vscode-java#618](https://github.com/redhat-developer/vscode-java/issues/618)
 
 ## Build Tools
-- [x] :runner: Gradle extension to support authoring Gradle files and managing tasks
+- [x] Gradle extension to support authoring Gradle files and managing tasks
 
 ## Test
 - [x] New UX - Adopt new Test APIs from VS Code
