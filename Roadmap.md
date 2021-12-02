@@ -15,7 +15,7 @@ Legend of annotations:
 | :red_circle:  | missing link     |
 
 ## Fundamentals
-- [ ] Improve the capability of handling large projects
+- [x] Improve the capability of handling large projects
 - [ ] :runner: Improve the capability of importing projects with complicated structures
 - [x] Improve the code completion performance
 - [x] 💪 Stop generating accessory files when loading projects [redhat-developer/vscode-java#618](https://github.com/redhat-developer/vscode-java/issues/618)
