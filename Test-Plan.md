@@ -71,6 +71,14 @@
 3. Type code snippet `class` to generate the class body, type `main` to generate the main methods.
 4. In the Test.java file,  make sure the editing experience is correctly working including diagnostics, code completion and code action.
 
+## Single file without workspace
+1. Open an empty VS Code window.
+2. Drag a Java file https://github.com/redhat-developer/vscode-java/blob/master/test/resources/projects/eclipse/simple-app/src/app/App.java to it.
+3. Wait for Java extension to be ready (the status bar icon is :thumbsup:). 
+4. Try the basic editing features in App.java, they should work.
+5. Try debugging the App.java, it should work.
+
+
 ## Fresh import - Verify if the project import works when importing a fresh maven/gradle repo.
 1. Clone https://github.com/spring-projects/spring-petclinic to an empty directory, and then open the new project in VS Code. Check LS status bar is :thumbsup: and basic language features such as completion works.
 2. Clone https://github.com/spring-guides/gs-spring-boot to an empty directory, and then open the new project `gs-spring-boot/complete` in VS Code. Check LS status bar is :thumbsup: and basic language features such as completion works.
