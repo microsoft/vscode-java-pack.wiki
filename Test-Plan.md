@@ -34,7 +34,18 @@
 8. Verify Rename feature:
     - Rename from the editor context menu: Open Foo.java file, select the definition of class `Foo`, right click and run "**Rename Symbol**" menu to rename it to `FooNew`. Verify that all appearance of the `Foo` symbol in both Bar.java and Foo.java files are updated to `FooNew`.
     - Rename from File Explorer: Find the previously renamed file FooNew.java in the File Explorer, right click it and run "**Rename**" menu to rename it to `Foo`. Verify that all appearances of the `FooNew` symbols in both Bar.java and FooNew.java files are updated back to `Foo`.
+9. New Java file snippet
+    - Go to File Explorer view and select the folder "eclipse/simple-app/src/app".
+    - Right click on "app" folder, and run "New File" menu.
+    - Input file name with "Hello.java".
+    - Verify that a new file snippet is generated.
+	```java
+	package app;
 
+	public class Hello {
+
+	}
+	```
 
 ## Maven
  1. Open https://github.com/redhat-developer/vscode-java/tree/master/test/resources/projects/maven/salut.
