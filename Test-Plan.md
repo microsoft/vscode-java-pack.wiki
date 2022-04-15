@@ -102,6 +102,26 @@ Open a Java project in VS Code, input the code snippet in each test case, and ve
 
 ▮ - Cursor position
 
+#### Should complete type names well.
+* Steps
+  ```java
+  Str▮
+  ```
+
+* Expected
+
+  The completion list should include "String - java.lang".
+
+#### Should complete constructors well.
+* Steps 
+
+  ```java
+  java.util.List<String> list = new Array▮
+  ```
+* Expected
+
+  The completion list should include "ArrayList()".
+
 #### Should show static methods.
 * Steps 
   ```java
@@ -128,16 +148,6 @@ Open a Java project in VS Code, input the code snippet in each test case, and ve
   String a = "";
   a.equals(anObject▮)
   ```
-
-#### Should complete constructors well.
-* Steps 
-
-  ```java
-  java.util.List<String> list = new Array▮
-  ```
-* Expected
-
-  The completion list should include "ArrayList()".
 
 #### Should complete package name as before.
 * Steps
