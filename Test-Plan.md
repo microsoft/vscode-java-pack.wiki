@@ -1,5 +1,14 @@
 # Feature Test Plan
 
+## Environment Setup
+- Ensure that you have a clean machine by deleting the VS Code cache, such as:
+  - The extension directory (for example, `C:\Users\name\.vscode` on Windows)
+  - The VS Code global storage (for example, `C:\Users\name\AppData\Roaming\Code`)
+  - The settings.json file
+- JDK installtion
+  - Avoid using SDK tools (such as sdkman) to install JDK
+  - Leave all JDK related settings (e.g. `java.jdt.ls.java.home`, `java.import.gradle.java.home`, `java.configuration.runtimes`) as empty and test if Java extension can startup
+ 
 ## Test platform
 - Windows
 - macOS
