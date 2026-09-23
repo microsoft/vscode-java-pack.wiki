@@ -10,6 +10,16 @@ The plugin contributes `JavaDebugDelegateCommandHandler` to JDTLS's `org.eclipse
 
 `JavaDebugServer` creates a server socket, accepts connections, and creates a `ProtocolServer` for each connection with a JDT-backed provider context. `ProtocolServer` creates a `DebugAdapter` and dispatches protocol requests through it. `DebugAdapter` registers common initialization/launch handlers and debug-mode handlers for attach, breakpoints, stepping, stack/scopes/variables, evaluation, hot-code replace, completions, exception information, data breakpoints, and related requests; its no-debug mode has a narrower handler set.
 
+## Repository team-memory workflow
+
+The repository's `Update IssueLens Team Memory` workflow uses pushes to `main`, replacing the former closed-PR trigger. Manual recovery remains available through `workflow_dispatch` with a required string input, `pull_request_number`, passed to the action as `pull-request-number`.
+
+The `team-memory` job requires `ISSUELENS_TEAM_MEMORY_ENABLED` to equal `'true'`, the run ref to match the repository's current default branch, and the event to be either `push` or `workflow_dispatch`. The push trigger itself names `main`; it does not automatically track a future default-branch rename.
+
+Concurrency uses `issuelens-${{ github.repository }}-team-memory-${{ github.event.after || inputs.pull_request_number || github.run_id }}`: push SHA first, then manual PR number, then run ID. `cancel-in-progress` is `false`. The job runs on `ubuntu-latest` with a 30-minute timeout and invokes `microsoft/IssueLens/.github/actions/issuelens@2b5317815e15179899014a02c41678620ce2d390` with `request-type: team-memory`. Top-level permissions remain empty; job permissions are `contents: read`, `pull-requests: read`, and `id-token: write`. Output settings remain `output-mode: activity` and `summary-mode: status`.
+
+Evidence: [`microsoft/java-debug/.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/java-debug/blob/1ed7ca84d30808adb5510dbdb406d88a8a99c858/.github/workflows/team-memory-post-merge.yml), including `on`, `concurrency`, and `jobs.team-memory`, verified at source commit `1ed7ca84d30808adb5510dbdb406d88a8a99c858` ([PR #637](https://github.com/microsoft/java-debug/pull/637); source identity `microsoft/java-debug#637:1ed7ca84d30808adb5510dbdb406d88a8a99c858`). This describes the checked-in caller configuration, not proof of enablement, Azure federation readiness, action-internal behavior, or successful runtime execution.
+
 ## Provenance
 
 This component entry was added while onboarding `microsoft/java-debug` after [PR #635](https://github.com/microsoft/java-debug/pull/635). The behavior above was verified against source commit `7a625c6ff35f95e92ce232fcf6f0af64b9ce715b`:
