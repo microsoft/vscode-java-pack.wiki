@@ -1,6 +1,6 @@
 # Java Debugger Extension
 
-`microsoft/vscode-java-debug` owns the VS Code-side Java debugger extension. This page records the extension's model-facing Java launch guidance; debug-protocol handling remains documented in [Java Debug Server](Java-Debug-Server).
+`microsoft/vscode-java-debug` owns the VS Code-side Java debugger extension. This page records the extension's model-facing Java launch guidance and repository team-memory caller; debug-protocol handling remains documented in [Java Debug Server](Java-Debug-Server).
 
 ## Model-facing Java launch failure policy
 
@@ -15,6 +15,19 @@ This is extension-side tool and guidance behavior, not a claim about Java Debug 
 ## Validation boundary
 
 `test/languageModelToolLaunchPolicy.test.ts` covers both launch wait modes, confirmed startup, returned failures, exceptions, disabled no-config debugging, timeout telemetry, and consistency between manifest/instruction/skill guidance. The test asserts that timeouts are reported as unconfirmed startup without an automatic relaunch or stop of the original session.
+
+## Repository team-memory caller
+
+At source revision `e25d4776586fd38301bb3efdda74f1159331f85f`, [PR #1702](https://github.com/microsoft/vscode-java-debug/pull/1702) changes [`.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-java-debug/blob/e25d4776586fd38301bb3efdda74f1159331f85f/.github/workflows/team-memory-post-merge.yml) from a closed-PR trigger to `push` on `main`. The workflow also retains manual recovery through `workflow_dispatch` with a required string `pull_request_number` input.
+
+The same workflow's `concurrency` and `jobs.team-memory` configuration establish:
+
+- Opt-in requires `ISSUELENS_TEAM_MEMORY_ENABLED == 'true'`; the run ref must match the repository's live default branch, and the event must be `push` or `workflow_dispatch`. The static push filter remains `main`.
+- Concurrency groups retain the repository-scoped `issuelens-…-team-memory-…` prefix, using the push's `after` SHA, then the manual PR number, then the run ID. `cancel-in-progress` remains `false`.
+- The job runs on `ubuntu-latest` with a 30-minute timeout. Its sole step calls `microsoft/IssueLens/.github/actions/issuelens@2b5317815e15179899014a02c41678620ce2d390` with `request-type: team-memory` and the manual PR input; there is no checkout step.
+- Top-level permissions are empty; job permissions are `contents: read`, `pull-requests: read`, and `id-token: write`. Existing Azure/agent secret references remain wired to the action, with `output-mode: activity` and `summary-mode: status`.
+
+These are caller-configuration facts verified in the workflow at the full source SHA above, not verification of the external action's implementation, Azure federation readiness, a successful live run, or deployment. Source identity: `microsoft/vscode-java-debug#1702:e25d4776586fd38301bb3efdda74f1159331f85f`.
 
 ## Sources
 
