@@ -16,6 +16,16 @@ The bundled JDTLS extension contributes delegate commands including `java.projec
 
 At source commit [`fadfec5fa6bfd6f84d79ff5e60b6d18561871ea0`](https://github.com/microsoft/vscode-java-dependency/tree/fadfec5fa6bfd6f84d79ff5e60b6d18561871ea0), merged by [PR #1100](https://github.com/microsoft/vscode-java-dependency/pull/1100), GitHub Actions CI and E2E workflows use Temurin JDK 25. Azure CFS validation/CI uses Java 25, while the Windows nightly and RC pipelines download Microsoft JDK 25 and install it as Java 25 before building. This is CI/build-environment configuration, not a statement of an end-user runtime requirement, release status, or deployment.
 
+## Team-memory workflow and recovery
+
+At source commit `332bfdc2bf563b10470e20825564d5334ad4b26d`, [PR #1103](https://github.com/microsoft/vscode-java-dependency/pull/1103) changes the repository's [`.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-java-dependency/blob/332bfdc2bf563b10470e20825564d5334ad4b26d/.github/workflows/team-memory-post-merge.yml) from closed-PR events to pushes on `main`. Manual recovery remains available through `workflow_dispatch` with the required string input `pull_request_number` identifying a merged PR.
+
+The workflow's `jobs.team-memory.if` requires `ISSUELENS_TEAM_MEMORY_ENABLED == 'true'`, the current default-branch ref, and either a push or manual-dispatch event. It runs on `ubuntu-latest` with a 30-minute timeout and invokes `microsoft/IssueLens/.github/actions/issuelens@2b5317815e15179899014a02c41678620ce2d390` with `request-type: team-memory`, activity output, and a status summary. Top-level permissions are empty; job permissions are `contents: read`, `pull-requests: read`, and `id-token: write`. These are caller configuration facts from the workflow above, not verification of the external action's implementation or a successful live run.
+
+The same workflow's concurrency key is repository-specific and selects the push's `github.event.after`, otherwise the manual PR number, otherwise the run ID; `cancel-in-progress` is false. Different push SHAs therefore have different keys. This is not a shared-wiki lock: the accompanying [maintenance concurrency note](https://github.com/microsoft/vscode-java-dependency/blob/332bfdc2bf563b10470e20825564d5334ad4b26d/.github/issuelens/team-memory.md) retains snapshot-based compare-and-swap because other repositories can update the shared wiki.
+
+[PR #1103](https://github.com/microsoft/vscode-java-dependency/pull/1103) identifies an operational prerequisite: Azure OIDC federation must accept the default-branch subject `repo:microsoft/vscode-java-dependency:ref:refs/heads/main` for push/manual runs, accounting for any subject customization. Federation was not inspected or changed by that PR; a merge does not establish that federation, opt-in, deployment, or live publication is working.
+
 ## Sources
 
 Verified at source commit [`1864fba4d145876808fe557a8dce82e45400e353`](https://github.com/microsoft/vscode-java-dependency/tree/1864fba4d145876808fe557a8dce82e45400e353), merged by [PR #1098](https://github.com/microsoft/vscode-java-dependency/pull/1098):

@@ -7,3 +7,4 @@ Welcome to the vscode-java-pack wiki!
 - [Java Debug Server](Java-Debug-Server) — server-side debug-protocol handling, JDTLS delegate commands, and target-JVM debug integration.
 - [Gradle Build Server](Gradle-Build-Server) — Gradle BSP server boundaries and its team-memory maintenance workflow.
 - [Gradle Extension](Gradle-Extension) — extension repository team-memory workflow triggers and manual recovery entry point.
+- [Java Project Manager](Java-Project-Manager) — Java Projects UI boundaries, CI build runtime, and repository team-memory workflow recovery.
