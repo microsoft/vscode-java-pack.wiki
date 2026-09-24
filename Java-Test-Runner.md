@@ -15,3 +15,14 @@ Verified against merged source commit `7e2584d2d44804999c3d06a2605e9352782d7e6b`
 
 1. [`test/index.ts`, `main` and both `runTests` calls](https://github.com/microsoft/vscode-java-test/blob/7e2584d2d44804999c3d06a2605e9352782d7e6b/test/index.ts).
 2. [`.github/workflows/build.yml`, `linux`, `windows`, and `darwin` jobs](https://github.com/microsoft/vscode-java-test/blob/7e2584d2d44804999c3d06a2605e9352782d7e6b/.github/workflows/build.yml).
+
+## Repository team-memory workflow and manual recovery
+
+The following caller configuration is verified at `84fa601956f106db9c63c753c11a48acdaca91d5`, the merge of [microsoft/vscode-java-test PR #1936](https://github.com/microsoft/vscode-java-test/pull/1936). Both changed files were inspected at that revision, also the supplied push-after and source-tip revision. This is repository automation, not Java test execution behavior.
+
+- **Triggers and opt-in:** `Update IssueLens Team Memory` now listens to pushes to `main`, replacing `pull_request_target: closed`. Manual recovery remains available through `workflow_dispatch` with a required string `pull_request_number`. For either event, the job requires `ISSUELENS_TEAM_MEMORY_ENABLED == 'true'` and a ref matching the repository's current default branch. The push branch filter is explicitly `main`; changing the default branch alone does not change that filter. [3]
+- **Concurrency:** the group includes the source repository and `github.event.after` for pushes, falling back to the manual PR number and then run ID. `cancel-in-progress` remains `false`. This is not a cross-repository lock on the shared wiki; maintenance still needs destination and snapshot conflict checks. [3][4]
+- **Execution boundary:** the job timeout is 30 minutes. Its sole step invokes `microsoft/IssueLens/.github/actions/issuelens@2b5317815e15179899014a02c41678620ce2d390` with `request-type: team-memory`; there is no consumer checkout step. The caller retains `contents: read`, `pull-requests: read`, and `id-token: write`, with `output-mode: activity` and `summary-mode: status`. These source checks do not verify Azure federation, external action internals, or live workflow success. [3]
+
+3. [`.github/workflows/team-memory-post-merge.yml`, triggers, concurrency, and `jobs.team-memory`](https://github.com/microsoft/vscode-java-test/blob/84fa601956f106db9c63c753c11a48acdaca91d5/.github/workflows/team-memory-post-merge.yml).
+4. [`.github/issuelens/team-memory.md`, Maintenance and provenance](https://github.com/microsoft/vscode-java-test/blob/84fa601956f106db9c63c753c11a48acdaca91d5/.github/issuelens/team-memory.md).
