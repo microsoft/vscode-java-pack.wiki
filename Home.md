@@ -8,3 +8,4 @@ Welcome to the vscode-java-pack wiki!
 - [Gradle Build Server](Gradle-Build-Server) — Gradle BSP server boundaries and its team-memory maintenance workflow.
 - [Gradle Extension](Gradle-Extension) — extension repository team-memory workflow triggers and manual recovery entry point.
 - [Java Project Manager](Java-Project-Manager) — Java Projects UI boundaries, CI build runtime, and repository team-memory workflow recovery.
+- [Java Test Runner](Java-Test-Runner) — integration-test profile, CI Java runtime, and language-server failure logs.
