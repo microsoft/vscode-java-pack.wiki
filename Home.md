@@ -9,3 +9,4 @@ Welcome to the vscode-java-pack wiki!
 - [Gradle Extension](Gradle-Extension) — extension repository team-memory workflow triggers and manual recovery entry point.
 - [Java Project Manager](Java-Project-Manager) — Java Projects UI boundaries, CI build runtime, and repository team-memory workflow recovery.
 - [Java Test Runner](Java-Test-Runner) — older-preview JUnit discovery, integration-test profile, CI Java runtime, and language-server failure logs.
+- [Maven Extension](Maven-Extension) — dependency/effective-POM documents, workspace trust, background launch guards, and cache/concurrency boundaries.
