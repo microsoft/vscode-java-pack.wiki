@@ -12,6 +12,10 @@ Referenced-library commands update the `java.project.referencedLibraries` config
 
 The bundled JDTLS extension contributes delegate commands including `java.project.list`, `java.project.refreshLib`, `java.getPackageData`, `java.resolvePath`, `java.project.getMainClasses`, and `java.project.generateJar`, plus a `jdt://jarentry/.*` content provider. Those handlers run in JDTLS; they are distinct from the VS Code tree renderer.
 
+## Spanish localization
+
+At source commit `eb3fba04f2763416b25833d92df4fb0210a9d668`, [PR #1101](https://github.com/microsoft/vscode-java-dependency/pull/1101) adds [`package.nls.es.json`](https://github.com/microsoft/vscode-java-dependency/blob/eb3fba04f2763416b25833d92df4fb0210a9d668/package.nls.es.json) with Spanish values for all 70 keys in [`package.nls.json`](https://github.com/microsoft/vscode-java-dependency/blob/eb3fba04f2763416b25833d92df4fb0210a9d668/package.nls.json). Coverage includes the extension description, command/submenu labels, configuration descriptions, build/JAR-export task descriptions, and welcome messages, including Create Java Project. The `viewsWelcome.workbench.*` translations preserve the base messages' command URIs and encoded arguments. This is localization-resource coverage, not a claim that every runtime message or adjacent Java tooling component is translated; the JSON-only change does not alter command implementations or establish Marketplace release availability.
+
 ## CI build runtime
 
 At source commit [`fadfec5fa6bfd6f84d79ff5e60b6d18561871ea0`](https://github.com/microsoft/vscode-java-dependency/tree/fadfec5fa6bfd6f84d79ff5e60b6d18561871ea0), merged by [PR #1100](https://github.com/microsoft/vscode-java-dependency/pull/1100), GitHub Actions CI and E2E workflows use Temurin JDK 25. Azure CFS validation/CI uses Java 25, while the Windows nightly and RC pipelines download Microsoft JDK 25 and install it as Java 25 before building. This is CI/build-environment configuration, not a statement of an end-user runtime requirement, release status, or deployment.
