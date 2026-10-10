@@ -1,5 +1,9 @@
 # Java Pack
 
+## Automated validation
+
+See [Development and Validation](Development-and-Validation) for the pack repository's Java 27 AutoTest plans, project-JDK versus language-server-runtime boundary, test-only document-reopen helper, and E2E artifact troubleshooting. This records test configuration, not a product-support or release claim. Source: [PR #1767](https://github.com/microsoft/vscode-java-pack/pull/1767), [Java 27 fixture and validation guide](https://github.com/microsoft/vscode-java-pack/blob/eb203464c082d7aa98d15202236a8bdeb91b3b56/test-fixtures/java27/README.md), full source commit `eb203464c082d7aa98d15202236a8bdeb91b3b56`.
+
 ## Team-memory maintenance workflow
 
 Java Pack separates source-push dispatch from central reconciliation. Both workflows require `ISSUELENS_TEAM_MEMORY_COORDINATOR_ENABLED == 'true'`, repository `microsoft/vscode-java-pack`, and a ref matching the repository's default branch. The legacy `ISSUELENS_TEAM_MEMORY_ENABLED` gate no longer activates this caller. These are repository workflow configurations, not proof of enablement, deployment, or successful wiki publication. [1][2]
