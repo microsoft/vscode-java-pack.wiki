@@ -2,15 +2,46 @@
 
 ## Team-memory maintenance workflow
 
-In `microsoft/vscode-java-pack`, `.github/workflows/team-memory-post-merge.yml` configures the `Update IssueLens Team Memory` caller. It runs on pushes to `main`, replacing the previous closed-PR trigger, and retains manual dispatch with a required string `pull_request_number`, passed unchanged to the action's `pull-request-number` input for single-PR recovery. [Source](#source)
+Java Pack separates source-push dispatch from central reconciliation. Both workflows require `ISSUELENS_TEAM_MEMORY_COORDINATOR_ENABLED == 'true'`, repository `microsoft/vscode-java-pack`, and a ref matching the repository's default branch. The legacy `ISSUELENS_TEAM_MEMORY_ENABLED` gate no longer activates this caller. These are repository workflow configurations, not proof of enablement, deployment, or successful wiki publication. [1][2]
 
-The `team-memory` job requires `ISSUELENS_TEAM_MEMORY_ENABLED == 'true'`, a ref matching the repository's current default branch, and either a `push` or `workflow_dispatch` event. The push trigger itself is explicitly filtered to `main`; the job's dynamic default-branch check does not change that filter if the default branch is renamed. Concurrency uses a repository-qualified `issuelens-…-team-memory-…` group, choosing the push's `after` SHA, then the manual PR number, then the run ID. `cancel-in-progress` is `false`. [Source](#source)
+### Source-push dispatcher
 
-The job runs on `ubuntu-latest` with a 30-minute timeout and pins `microsoft/IssueLens/.github/actions/issuelens` to `2b5317815e15179899014a02c41678620ce2d390`. It passes `request-type: team-memory`, `output-mode: activity`, and `summary-mode: status`. Workflow-level permissions are empty; job permissions are `contents: read`, `pull-requests: read`, and `id-token: write`. There is no checkout step. [Source](#source)
+`.github/workflows/team-memory-post-merge.yml` is named `Queue Java team memory (opt-in)` and triggers only on pushes to `main`; it no longer provides manual dispatch. Its `dispatch` job additionally requires a push event, `github.workflow_sha == github.sha`, and false `created`, `deleted`, and `forced` flags. The explicit `main` trigger and coordinator ref do not automatically follow a default-branch rename. [1]
 
-These findings describe the repository's caller configuration, not verification of the external action's implementation, Azure/OIDC federation readiness, deployment, or successful execution. The merge alone does not establish that a wiki update was published.
+The job uses `ubuntu-latest`, a 10-minute timeout, and job permissions `contents: read` and `actions: write`, with empty workflow-level permissions. Its sole step invokes `microsoft/IssueLens/.github/actions/queue-team-memory` pinned to `a81d2d96167fc0e69ac631c2edc85f858e693289`. It uses the job token to dispatch `team-memory-coordinator.yml` in `microsoft/vscode-java-pack` at `main`, passing string fields `source_repository`, `source_run_id`, `source_run_attempt`, `push_before` (event `before`), and `push_after` (`github.sha`). Azure/agent invocation is no longer configured in this source job. [1]
+
+### Central coordinator and manual recovery
+
+`.github/workflows/team-memory-coordinator.yml`, named `Coordinate Java team memory (opt-in)`, accepts `workflow_dispatch`. The required string `source_repository` defaults to `microsoft/vscode-java-pack`. Automatic dispatch supplies `source_run_id`, `source_run_attempt`, `push_before`, and `push_after`; the input descriptions require an attempt and head SHA with a run ID. For manual single-PR reconciliation, supply `source_repository` and `pull_request_number` for a merged source PR instead of the automatic source-run/range inputs. These optional fields are declared as strings; downstream validation is delegated to the shared action. `push_before` is explicitly described as a requested reconciliation ancestor, not an attested original push boundary. [2]
+
+Automatic and manual requests use the same fixed workflow concurrency group, `issuelens-team-memory-wiki-microsoft-vscode-java-pack`, with `queue: max` and `cancel-in-progress: false`. This replaces the source workflow's per-range/per-PR concurrency group; the source dispatcher itself no longer declares concurrency. [1][2]
+
+The `reconcile` job requires `workflow_dispatch`, runs on `ubuntu-latest` with a 30-minute timeout, and grants `contents: read`, `pull-requests: read`, `actions: read`, and `id-token: write`; workflow-level permissions remain empty. Its configured source-name/repository-ID map is: [2]
+
+| Source repository | Repository ID |
+| --- | --- |
+| `microsoft/vscode-java-pack` | `104967329` |
+| `microsoft/vscode-java-debug` | `102584737` |
+| `microsoft/vscode-java-test` | `110522074` |
+| `microsoft/vscode-java-dependency` | `129053101` |
+| `microsoft/vscode-maven` | `116921700` |
+| `microsoft/vscode-gradle` | `216314492` |
+| `microsoft/java-debug` | `102583752` |
+| `microsoft/build-server-for-gradle` | `626812412` |
+
+The local selection step rejects a source name absent from this map. Java Pack uses its job token for source reads. For an external allowlisted source, `actions/create-github-app-token` at `bcd2ba49218906704ab6c1aa796996da409d3eb1` requests a token scoped to that selected repository with Actions, Contents, and Pull requests read permissions, using `ISSUELENS_SOURCE_READ_APP_CLIENT_ID` and `ISSUELENS_SOURCE_READ_APP_PRIVATE_KEY`. The map is coordinator configuration, not evidence that other repositories have migrated their callers. [2]
+
+The final step directly invokes `microsoft/IssueLens/.github/actions/issuelens` at `a81d2d96167fc0e69ac631c2edc85f858e693289`, with `request-type: team-memory`, the source map and selected source token, all reconciliation inputs, `output-mode: activity`, and `summary-mode: status`. It references `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `ISSUELENS_AGENT_URL`, and `ISSUELENS_AGENT_SCOPE`. Neither workflow contains a checkout step or local implementation of the shared actions. [1][2]
+
+### Validation boundary and superseded configuration
+
+The complete PR #1769 file inventory comprises the two workflows above; both were verified at merged source commit `7c60d51b73fad09b2e89771ac162956a8ad7f994`, also the supplied source-tip revision. This establishes the caller wiring, not the external action implementation, runtime receipt-validation behavior, delivery guarantees, App installations, secret availability, Azure/OIDC federation readiness, or successful execution. A merge or accepted dispatch alone does not establish wiki publication. [1][2][3]
+
+This supersedes the PR #1763 configuration: `Update IssueLens Team Memory` previously invoked `issuelens` directly at `2b5317815e15179899014a02c41678620ce2d390`, retained manual PR dispatch in the source workflow, and used the legacy gate and per-range/per-PR concurrency. Use the coordinator entry point above rather than that historical recovery route. [1][3][4]
 
 ## Source
 
-- [`microsoft/vscode-java-pack/.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-java-pack/blob/0823dbde1947de111c39890fc095f55c0ff0d258/.github/workflows/team-memory-post-merge.yml), especially `on`, `concurrency`, and `jobs.team-memory`, verified at full source commit `0823dbde1947de111c39890fc095f55c0ff0d258` (the supplied push-after and source-tip revision).
-- [PR #1763](https://github.com/microsoft/vscode-java-pack/pull/1763), source identity `microsoft/vscode-java-pack#1763:0823dbde1947de111c39890fc095f55c0ff0d258`. The complete PR file inventory contains only this workflow.
+- [1] [`microsoft/vscode-java-pack/.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-java-pack/blob/7c60d51b73fad09b2e89771ac162956a8ad7f994/.github/workflows/team-memory-post-merge.yml), `on` and `jobs.dispatch`, full source commit `7c60d51b73fad09b2e89771ac162956a8ad7f994`, PR #1769.
+- [2] [`microsoft/vscode-java-pack/.github/workflows/team-memory-coordinator.yml`](https://github.com/microsoft/vscode-java-pack/blob/7c60d51b73fad09b2e89771ac162956a8ad7f994/.github/workflows/team-memory-coordinator.yml), `on.workflow_dispatch`, `concurrency`, and `jobs.reconcile`, full source commit `7c60d51b73fad09b2e89771ac162956a8ad7f994`, PR #1769.
+- [3] [PR #1769](https://github.com/microsoft/vscode-java-pack/pull/1769), source identity `microsoft/vscode-java-pack#1769:7c60d51b73fad09b2e89771ac162956a8ad7f994`. Complete two-file PR inventory inspected and PR base/head/merge identities rechecked after paging.
+- [4] Historical [`microsoft/vscode-java-pack/.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-java-pack/blob/0823dbde1947de111c39890fc095f55c0ff0d258/.github/workflows/team-memory-post-merge.yml), `on`, `concurrency`, and `jobs.team-memory`, full source commit `0823dbde1947de111c39890fc095f55c0ff0d258`; [PR #1763](https://github.com/microsoft/vscode-java-pack/pull/1763), source identity `microsoft/vscode-java-pack#1763:0823dbde1947de111c39890fc095f55c0ff0d258`. Retained as superseded provenance, not current operation.
