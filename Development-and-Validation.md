@@ -45,9 +45,9 @@ The consumer artifact configuration declares these optional sources and destinat
 
 Workspace, IDE, JDT LS, and CI diagnostic sources request `evidence: tail`; full diagnostic archives and bounded analysis evidence serve different purposes. Console, display, and native reports use the collect phase. Product-specific paths live in this repository's configuration; collector internals and package-release guarantees are outside this source verification. The webview-migration plan also enables local logging at `../test-results/java-webview-migration/logs`. [6][7][8]
 
-## Sources
+### Sources for Java 27 validation
 
-All references below are in `microsoft/vscode-java-pack` at full source commit `eb203464c082d7aa98d15202236a8bdeb91b3b56`, PR #1767; source identity `microsoft/vscode-java-pack#1767:eb203464c082d7aa98d15202236a8bdeb91b3b56`. The complete 21-file PR inventory was inspected, PR identities rechecked after paging, and final file identities/content verified at this merged revision.
+References [1]–[8] are in `microsoft/vscode-java-pack` at full source commit `eb203464c082d7aa98d15202236a8bdeb91b3b56`, PR #1767; source identity `microsoft/vscode-java-pack#1767:eb203464c082d7aa98d15202236a8bdeb91b3b56`. The complete 21-file PR inventory was inspected, PR identities rechecked after paging, and final file identities/content verified at this merged revision.
 
 - [1] [`test-plans/`](https://github.com/microsoft/vscode-java-pack/tree/eb203464c082d7aa98d15202236a8bdeb91b3b56/test-plans): the five Java 27 YAML files named above, runtime/importer settings and test steps.
 - [2] [`test-fixtures/java27/`](https://github.com/microsoft/vscode-java-pack/tree/eb203464c082d7aa98d15202236a8bdeb91b3b56/test-fixtures/java27): `pom.xml`, `build.gradle`, `gradle.properties`, `.settings/org.eclipse.jdt.core.prefs`, and `src/main/java/example/` fixtures.
@@ -57,3 +57,39 @@ All references below are in `microsoft/vscode-java-pack` at full source commit `
 - [6] [`test-fixtures/java27/README.md`](https://github.com/microsoft/vscode-java-pack/blob/eb203464c082d7aa98d15202236a8bdeb91b3b56/test-fixtures/java27/README.md): reproduction guide, artifact layout and full-reopen rationale.
 - [7] [`test-plans/config/artifacts.yaml`](https://github.com/microsoft/vscode-java-pack/blob/eb203464c082d7aa98d15202236a8bdeb91b3b56/test-plans/config/artifacts.yaml): optional sources, destinations, evidence and collection phases.
 - [8] [`test-plans/java-webview-migration.yaml`](https://github.com/microsoft/vscode-java-pack/blob/eb203464c082d7aa98d15202236a8bdeb91b3b56/test-plans/java-webview-migration.yaml): local runner logging configuration.
+
+## Java Pack: runtime unit checks and Gradle Java 21/25 validation
+
+Verified at merged/source-tip commit `a1fd732e13a2cf9b73c9762d3de3cb445acea545`, [PR #1768](https://github.com/microsoft/vscode-java-pack/pull/1768). These are configured checks, not independently observed passes or release claims. For the pack-owned runtime behavior under test, see [Java Runtime Requirements](Java-Runtime-Requirements).
+
+### Node test entry point
+
+`npm test` runs `node --test`. Ordinary CI uses Node 22 on Ubuntu and runs `npm ci`, `npm test`, then `npm run build`. `tests/java-runtime.test.js` uses mocked VS Code/upstream APIs and rendered components to check tooling thresholds, no implicit activation or tooling discovery, explicit JDK validation, retained project inventory on errors, FAQ guidance, and startup scheduling. `tests/gradle-toolchain.test.js` exercises the verifier with mocked filesystem/subprocess behavior across Windows, Linux, and macOS, including paths with spaces, conflicting PATH tools, bindings, version/output/bytecode failures, diagnostics, and plan sequencing. These unit checks do not replace execution inside VS Code. [9]
+
+### Gradle import and build contract
+
+The two plans use the self-contained `test-fixtures/gradle-import` fixture. Maven and wrapper import are disabled; BSP and generated project metadata are enabled. Explicit compatible selections do not test automatic tooling fallback or wrapper precedence. [10][11]
+
+| Plan | Explicit project/importer toolchain | Language-server setting |
+| --- | --- | --- |
+| `java-gradle.yaml` | JDK 21, Gradle 8.5, `javaRelease=21` | No explicit tooling-home override; separate from the Gradle/project JDK. |
+| `java-gradle-java25.yaml` | JDK 25, Gradle 9.8.1, `javaRelease=25` | Explicit `java.jdt.ls.java.home` for JDK 25. |
+
+Both assert Gradle build/run task entries, exact `GRADLE_MODEL:<gradle>:<release>:<actual-java>` output without `Error getting build`, BSP nature, classpath and source level. They insert and reload an incomplete dependency-backed `StringUtils.cap` probe, require `capitalize` completion, then delete and save the probe before terminal build/run and zero-error checks. A final log check requires the task model to remain healthy. [10]
+
+`build.gradle` accepts only release 21 or 25 and rejects mismatched Gradle/JVM pairs during configuration. The verifier runs `clean`, `classes`, and `run`, checks actual Java/Gradle versions, exact application output, and non-preview class-file major versions 65/69 with minor 0 before emitting `GRADLE_JAVA21_BUILD_PASSED` or `GRADLE_JAVA25_BUILD_PASSED`. Locally, run `node verify.mjs 21 8.5` or `node verify.mjs 25 9.8.1` from the fixture with matching `JAVA21_HOME`/`JAVA25_HOME` and Gradle on PATH; the verifier sets child `JAVA_HOME` and PATH to the requested JDK. [11]
+
+### Shared CI toolchain and diagnostics
+
+The E2E workflow provisions Gradle 8.5 for the Java 21 plan and 9.8.1 for Java 25/27, exporting resolved `GRADLE_CI_GRADLE` and `GRADLE_CI_JAVA_HOME`. For Java 21/25 it exports `ORG_GRADLE_PROJECT_javaRelease` before IDE startup so separate task-model requests share the importer's release property. Java 27 retains the version-verified `JAVA27_CI_GRADLE` contract documented above. [12]
+
+For the Java 21/25 verifier, specifically `GITHUB_ACTIONS=true` requires absolute Gradle, staging and project-JDK paths plus a matching shared release property; it does not silently substitute PATH Gradle. Toolchain/version/build diagnostics go under `AUTOTEST_STAGING_DIR/terminal`, or the fixture's local `.autotest` directory when no staging directory is supplied. The workflow retains the existing staged artifact collection and upload path; inspect toolchain identity as well as IDE/task-model logs when diagnosing mismatches. [11][12]
+
+### Sources for runtime and Java 21/25 validation
+
+References [9]–[12] are in `microsoft/vscode-java-pack` at full source commit `a1fd732e13a2cf9b73c9762d3de3cb445acea545`, PR #1768; source identity `microsoft/vscode-java-pack#1768:a1fd732e13a2cf9b73c9762d3de3cb445acea545`. The complete 30-file PR inventory was inspected, PR base/head/merge identities rechecked after paging, and final source content or matching full-file blob identities verified at this revision.
+
+- [9] [`package.json`](https://github.com/microsoft/vscode-java-pack/blob/a1fd732e13a2cf9b73c9762d3de3cb445acea545/package.json), `scripts.test`; [`.github/workflows/ci.yml`](https://github.com/microsoft/vscode-java-pack/blob/a1fd732e13a2cf9b73c9762d3de3cb445acea545/.github/workflows/ci.yml); [`tests/`](https://github.com/microsoft/vscode-java-pack/tree/a1fd732e13a2cf9b73c9762d3de3cb445acea545/tests), `java-runtime.test.js` and `gradle-toolchain.test.js`.
+- [10] [`test-plans/java-gradle.yaml`](https://github.com/microsoft/vscode-java-pack/blob/a1fd732e13a2cf9b73c9762d3de3cb445acea545/test-plans/java-gradle.yaml) and [`test-plans/java-gradle-java25.yaml`](https://github.com/microsoft/vscode-java-pack/blob/a1fd732e13a2cf9b73c9762d3de3cb445acea545/test-plans/java-gradle-java25.yaml): settings and ordered assertions.
+- [11] [`test-fixtures/gradle-import/build.gradle`](https://github.com/microsoft/vscode-java-pack/blob/a1fd732e13a2cf9b73c9762d3de3cb445acea545/test-fixtures/gradle-import/build.gradle) and [`verify.mjs`](https://github.com/microsoft/vscode-java-pack/blob/a1fd732e13a2cf9b73c9762d3de3cb445acea545/test-fixtures/gradle-import/verify.mjs): release/toolchain guards, child environment, output/bytecode checks and diagnostic paths.
+- [12] [`.github/workflows/e2e-autotest.yml`](https://github.com/microsoft/vscode-java-pack/blob/a1fd732e13a2cf9b73c9762d3de3cb445acea545/.github/workflows/e2e-autotest.yml): shared Gradle provisioning, IDE/terminal environment and staged diagnostics.
