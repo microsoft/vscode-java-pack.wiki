@@ -1,4 +1,5 @@
 - [Home](https://github.com/microsoft/vscode-java-pack/wiki)
+- [Java Runtime Requirements](https://github.com/microsoft/vscode-java-pack/wiki/Java-Runtime-Requirements)
 - [Test Plan](https://github.com/microsoft/vscode-java-pack/wiki/Test-Plan)
 - [Jupyter Notebook for Java](https://github.com/microsoft/vscode-java-pack/wiki/Quick-Start:-Jupyter-Notebook-for-Java)
 - [Roadmap (2021 Half 2)](https://github.com/microsoft/vscode-java-pack/wiki/Roadmap)

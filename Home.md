@@ -1,5 +1,9 @@
 Welcome to the vscode-java-pack wiki!
 
+## Runtime configuration
+
+- [Java Runtime Requirements](Java-Runtime-Requirements) - tooling versus project JDKs, version requirements, and runtime configuration.
+
 ## Components
 
 - [Java Pack](Java-Pack) — pack repository validation, team-memory maintenance workflow and manual recovery entry point.
