@@ -61,6 +61,20 @@ All sources in these two sections are pinned to `c0a51f482f9e5beefd8b6187581c4c7
 
 ## Repository maintenance: team memory
 
+### Coordinator dispatch authentication
+
+At source commit `1ac4b9733133abc1ef9c31ea09c7b562c3e8800e`, [PR #1958](https://github.com/microsoft/vscode-gradle/pull/1958) restores target-scoped App-token wiring in [`microsoft/vscode-gradle/.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-gradle/blob/1ac4b9733133abc1ef9c31ea09c7b562c3e8800e/.github/workflows/team-memory-post-merge.yml), `jobs.team-memory.steps`. This is repository automation, not Gradle runtime behavior. Source identity: `microsoft/vscode-gradle#1958:1ac4b9733133abc1ef9c31ea09c7b562c3e8800e`.
+
+- **Authentication change:** `Get coordinator dispatch token` uses `actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1` (annotated v3.2.0), with `vars.ISSUELENS_DISPATCH_APP_CLIENT_ID` and `secrets.ISSUELENS_DISPATCH_APP_PRIVATE_KEY`. Its inputs restrict the target to owner `microsoft`, repository `vscode-java-pack`, requesting Contents read and Actions write. The queue step receives `steps.dispatch-token.outputs.token`, replacing `github.token`. PR #1958 also removes source-job `contents: read` / `actions: write`; top-level `permissions: {}` remains. These dispatch permissions are not wiki Contents-write permissions.
+- **Retained dispatch contract:** the queue action remains pinned to `microsoft/IssueLens/.github/actions/queue-team-memory@a81d2d96167fc0e69ac631c2edc85f858e693289`, targeting `microsoft/vscode-java-pack` / `team-memory-coordinator.yml` / `main`. Its five string inputs are `source_repository`, `source_run_id`, `source_run_attempt`, `push_before` (event `before`), and `push_after` (`github.sha`).
+- **Retained gates and lifecycle:** `Queue IssueLens Team Memory` triggers on pushes to `develop`. `jobs.team-memory.if` requires opt-in `ISSUELENS_TEAM_MEMORY_ENABLED == 'true'`, canonical repository `microsoft/vscode-gradle`, the current default-branch ref, a push event, matching workflow/event SHA, and false `created`, `deleted`, and `forced` flags. It runs on `ubuntu-latest` with a 10-minute timeout. This source snapshot has no manual-dispatch trigger, checkout, or concurrency declaration; the historical direct-agent workflow below is not the current entry point. See [Java Pack](Java-Pack#central-coordinator-and-manual-recovery) for separately sourced coordinator knowledge.
+
+All current caller details above were verified in the linked workflow at the full source SHA, which is also the supplied push-after/source-tip revision. The complete one-file PR patch changes authentication only; retained gates and dispatch wiring are context, not features introduced by #1958. Maintenance inspected source and rechecked PR identities after paging; it did not execute tests, mint a dispatch token, or validate a live Gradle dispatch. Referenced configuration names do not establish that values or App installation permissions are configured, and this merge does not establish deployment or end-to-end delivery. External action internals and coordinator implementation were not revalidated.
+
+### Historical direct-agent caller (superseded)
+
+The following retained account describes the older PR #1943 snapshot only; its manual recovery, permissions, action, concurrency, and timeout must not be applied to the current dispatcher above.
+
 The following describes the caller workflow in `microsoft/vscode-gradle`, not Gradle task execution, language services, or the separate Gradle Build Server. Evidence: [`.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-gradle/blob/7dc995fc0fc1d705244e3db738ad423862134159/.github/workflows/team-memory-post-merge.yml), especially `on`, `concurrency`, and `jobs.team-memory`, at source commit `7dc995fc0fc1d705244e3db738ad423862134159` ([PR #1943](https://github.com/microsoft/vscode-gradle/pull/1943)).
 
 - **Automatic entry point:** pushes to `develop`; this replaces the closed-PR `pull_request_target` trigger. The job additionally requires `ISSUELENS_TEAM_MEMORY_ENABLED == 'true'`, the current default-branch ref, and either a push or manual-dispatch event. The push branch filter is literal `develop`, while the job's ref check uses repository default-branch metadata; a default-branch rename therefore requires reviewing the filter.
@@ -68,6 +82,6 @@ The following describes the caller workflow in `microsoft/vscode-gradle`, not Gr
 - **Concurrency and timeout:** the group is `issuelens-${{ github.repository }}-team-memory-${{ github.event.after || inputs.pull_request_number || github.run_id }}`. Pushes are keyed by their after-SHA, manual requests by PR number, with run ID as fallback. In-progress cancellation is disabled. The job runs on `ubuntu-latest` with a 30-minute timeout.
 - **Action boundary and permissions:** the sole step invokes `microsoft/IssueLens/.github/actions/issuelens@2b5317815e15179899014a02c41678620ce2d390` with `request-type: team-memory`, `output-mode: activity`, and `summary-mode: status`. There is no checkout step. Workflow-level permissions are empty; job permissions are `contents: read`, `pull-requests: read`, and `id-token: write`.
 
-### Verification limits
+#### Historical verification limits
 
 The caller source establishes these triggers, gates, inputs, and permissions, not the external action's internal PR-selection or batching implementation. Source inspection does not establish that opt-in variables, Azure federation, credentials, destination App permissions, or a live workflow run are correctly configured. PR #1943 changes only this workflow; it does not establish a Gradle feature release or deployment.
