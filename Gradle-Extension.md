@@ -59,6 +59,24 @@ The runner uses isolated VS Code user/extension directories, Java extension 1.56
 
 All sources in these two sections are pinned to `c0a51f482f9e5beefd8b6187581c4c7d0683c231` ([PR #1953](https://github.com/microsoft/vscode-gradle/pull/1953)). Maintenance inspected source and assertions, not executed tests or remote CI results. These are configured validation scenarios, not a blanket compatibility guarantee or proof of release/deployment.
 
+## BSP importer: dependency outputs and hot code replace
+
+Evidence: `microsoft/vscode-gradle` at merged source commit `26d8cb0519fc2ee3e085e0af0246d2e2c630b419`, [PR #1960](https://github.com/microsoft/vscode-gradle/pull/1960), addressing [issue #1948](https://github.com/microsoft/vscode-gradle/issues/1948). Source identity: `microsoft/vscode-gradle#1960:26d8cb0519fc2ee3e085e0af0246d2e2c630b419`. This concerns the JDTLS Gradle/BSP importer adapter, not the task service or a change to debugger/JDTLS core implementations.
+
+### Synchronization boundary and refresh scope
+
+[`BuildServerBuilder.build` and `refreshOutputs`](https://github.com/microsoft/vscode-gradle/blob/26d8cb0519fc2ee3e085e0af0246d2e2c630b419/extension/jdtls.ext/com.microsoft.gradle.bs.importer/src/com/microsoft/gradle/bs/importer/builder/BuildServerBuilder.java) wait for `buildTargetCompile`, reject BSP `StatusCode.ERROR`, then synchronously refresh output resources before the builder returns. Gradle can compile dependent projects without invoking their Eclipse builders; refreshing only the application outputs can therefore omit dependency class-file changes from the workspace build delta used for hot code replace. The PR expands workspace synchronization, not the compile request's target list or the debugger protocol.
+
+- Traverse raw-classpath `CPE_PROJECT` entries recursively, resolving workspace projects by the dependency path's last segment. Only accessible Gradle build-server dependencies are followed; inaccessible projects and projects without a Java model are skipped.
+- A per-invocation visited-project set deduplicates shared dependencies and terminates cycles. This is a conservative dependency refresh closure, not evidence that every visited project was recompiled.
+- Preserve explicit per-source output refreshes at infinite depth. When a source entry uses the default output, refresh that default folder if it exists. Refresh `CoreException`s propagate instead of reporting successful synchronization.
+
+### Diagnosis and regression coverage
+
+For the issue #1948 symptom—dependency bytecode changes on disk but the running JVM retains old behavior after HCR—inspect the importer's dependency-output synchronization boundary, rather than assuming Gradle did not compile or that a debugger change is required. PR #1960 supplies the importer-side remedy at the cited source revision; merge alone does not establish an installed extension version or deployment.
+
+[`BuildServerBuilderTest`](https://github.com/microsoft/vscode-gradle/blob/26d8cb0519fc2ee3e085e0af0246d2e2c630b419/extension/jdtls.ext/com.microsoft.gradle.bs.importer/test/com/microsoft/gradle/bs/importer/builder/BuildServerBuilderTest.java) adds four mocked regression tests for transitive/separate-source outputs, shared dependencies and cycles, closed/non-Gradle/non-Java dependencies, and propagation of dependency refresh failures. They invoke `refreshOutputs` directly; they do not exercise a real JVM HCR session or assert Eclipse `POST_BUILD` events. The existing importer Maven verification entry point above applies. Maintenance inspected both complete PR file patches and both final files at the full merged SHA, and did not execute tests. The PR reports a separate local app/lib live HCR comparison; its capture harness is not part of the product diff and is not evidence of automated CI HCR coverage.
+
 ## Repository maintenance: team memory
 
 ### Coordinator dispatch authentication
