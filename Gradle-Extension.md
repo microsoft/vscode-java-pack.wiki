@@ -1,5 +1,13 @@
 # Gradle Extension
 
+## Version metadata and changelog provenance
+
+At `microsoft/vscode-gradle` source commit `4707ecfa16e313fc1c73e2070c6a064f074e854c`, [PR #1962](https://github.com/microsoft/vscode-gradle/pull/1962) sets [`extension/package.json`'s `version`](https://github.com/microsoft/vscode-gradle/blob/4707ecfa16e313fc1c73e2070c6a064f074e854c/extension/package.json) and both package-version entries in [`extension/package-lock.json`](https://github.com/microsoft/vscode-gradle/blob/4707ecfa16e313fc1c73e2070c6a064f074e854c/extension/package-lock.json) to **3.18.1**. Source identity: `microsoft/vscode-gradle#1962:4707ecfa16e313fc1c73e2070c6a064f074e854c`.
+
+[`CHANGELOG.md`, section `3.18.1`](https://github.com/microsoft/vscode-gradle/blob/4707ecfa16e313fc1c73e2070c6a064f074e854c/CHANGELOG.md#3181) now groups six user-facing entries referencing PRs #1953 (Gradle distribution/Tooling API), #1951 (fallback JDK selection), #1874 (multi-root import), #1960 (dependent-project hot code replace), #1961 (delegated-test debug scripts), and #1895 (`GRADLE_SERVER_OPTS`). This is a source-backed changelog/version association, not a new verification of those PRs' runtime behavior. The implementation sections below retain their own evidence and limitations; their **Unreleased** references describe the older cited snapshots, not the changelog classification at this revision.
+
+The complete three-file PR changes documentation and version metadata only, not runtime implementation. Final changelog and manifest contents were read at the full merged SHA; the lockfile's complete version-only patch was inspected and its resulting blob identity matched the pinned final-source directory entry. Supplied push-after and source-tip are both `4707ecfa16e313fc1c73e2070c6a064f074e854c`; no later supplied source state supersedes this metadata. This establishes preparation in source, not Marketplace publication, installed-version availability, deployment, or executed validation.
+
 ## BSP importer: project JDK selection
 
 This section describes the JDTLS importer in `microsoft/vscode-gradle/extension/jdtls.ext/com.microsoft.gradle.bs.importer`, not the task server or the separate [Gradle Build Server](Gradle-Build-Server). Evidence is pinned to source commit `d2fad8a1d5b1096ea89ce7971e1b567482c6071f`, merged by [PR #1951](https://github.com/microsoft/vscode-gradle/pull/1951) for [issue #1949](https://github.com/microsoft/vscode-gradle/issues/1949). The PR does not change the legacy task-server compatibility check, and its [changelog entry](https://github.com/microsoft/vscode-gradle/blob/d2fad8a1d5b1096ea89ce7971e1b567482c6071f/CHANGELOG.md) is under **Unreleased**, not evidence of deployment.
