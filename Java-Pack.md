@@ -1,5 +1,11 @@
 # Java Pack
 
+## Version and release-note provenance
+
+At source commit `ed0dc05edbf1cdf9349dd660fc7c15bcf385a8fe`, the extension manifest's `version` is `0.31.2`. The `CHANGELOG.md` section `0.31.2` associates that version with project-JDK selection/inventory synchronization and **Refresh JDKs** (#1777), tooling guidance for Language Support for Java 1.57 and runtime reporting/startup-view changes (#1768), and restored HTTPS TLS certificate validation (#1717). See [Java Runtime Requirements](Java-Runtime-Requirements) for the separately sourced runtime details. These are version metadata and changelog associations, not independent verification of every referenced fix or evidence of Marketplace publication, release availability, deployment, or test execution.
+
+Source: `microsoft/vscode-java-pack`, [`package.json`](https://github.com/microsoft/vscode-java-pack/blob/ed0dc05edbf1cdf9349dd660fc7c15bcf385a8fe/package.json), `version`, and [`CHANGELOG.md`](https://github.com/microsoft/vscode-java-pack/blob/ed0dc05edbf1cdf9349dd660fc7c15bcf385a8fe/CHANGELOG.md), `0.31.2`; full merged/source-tip commit `ed0dc05edbf1cdf9349dd660fc7c15bcf385a8fe`, [PR #1779](https://github.com/microsoft/vscode-java-pack/pull/1779), source identity `microsoft/vscode-java-pack#1779:ed0dc05edbf1cdf9349dd660fc7c15bcf385a8fe`. The complete three-file PR inventory (`CHANGELOG.md`, `package-lock.json`, `package.json`) was inspected with single-file paging and stable base/head/merge identities rechecked afterward. This PR changes release notes and version fields, not product implementation; it does not supersede the separately documented runtime behavior or maintenance workflow.
+
 ## Automated validation
 
 See [Development and Validation](Development-and-Validation) for the pack repository's Java 27 AutoTest plans, project-JDK versus language-server-runtime boundary, test-only document-reopen helper, and E2E artifact troubleshooting. This records test configuration, not a product-support or release claim. Source: [PR #1767](https://github.com/microsoft/vscode-java-pack/pull/1767), [Java 27 fixture and validation guide](https://github.com/microsoft/vscode-java-pack/blob/eb203464c082d7aa98d15202236a8bdeb91b3b56/test-fixtures/java27/README.md), full source commit `eb203464c082d7aa98d15202236a8bdeb91b3b56`.
