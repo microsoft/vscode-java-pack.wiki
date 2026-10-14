@@ -1,6 +1,6 @@
 # Java Runtime Requirements
 
-The runtime guidance and legacy-view behavior below are verified against merged source commit `a1fd732e13a2cf9b73c9762d3de3cb445acea545` in `microsoft/vscode-java-pack`, [PR #1768](https://github.com/microsoft/vscode-java-pack/pull/1768). This records merged implementation, not evidence of release or deployment.
+The runtime guidance and legacy-view behavior below are verified against merged source commit `a1fd732e13a2cf9b73c9762d3de3cb445acea545` in `microsoft/vscode-java-pack`, [PR #1768](https://github.com/microsoft/vscode-java-pack/pull/1768). The project-settings synchronization section has separate PR #1777 provenance. This records merged implementation, not evidence of release or deployment.
 
 ## Tooling JDK and project JDK
 
@@ -13,6 +13,30 @@ For older versions with `java.jdt.ls.javac.enabled=on`, the tooling minimum is J
 **Java: Configure Java Runtime** opens the project-settings JDK page. Its local-JDK picker changes the selected project's JDK, not the JDK used to launch the language server. Older project targets remain supported through `java.configuration.runtimes` and your Maven or Gradle build configuration.
 
 To set the language-server launch JDK explicitly, configure `java.jdt.ls.java.home`. Open the Java logs (`java.open.logs`) for startup diagnostics. Runtime selection and startup diagnostics belong to `redhat.java`; Java Pack does not probe tooling candidates, activate the language extension to obtain runtime information, or automatically open runtime configuration based on its own checks.
+
+### Project Settings: current JDK and inventory synchronization
+
+Java Pack's **JDK Runtime** tab distinguishes the selected project path from the available runtime inventory. A matching path shows its runtime name. An unlisted nonempty path instead shows a selected, disabled **Current project JDK (not listed)** option and the path; missing metadata shows **Project JDK not available**. Neither placeholder silently selects the first installed JDK. For an unlisted installation, use **Refresh JDKs** to re-query the inventory or **Find a local JDK...** to locate it. The latter remains a project-scoped `java.project.updateJdk` action, not a tooling-JDK selection. [7][8]
+
+`ClasspathRequestHandler.loadProjectClasspath` resolves `java.project.getSettings` before querying `java.vm.getAllInstalls`, because resolving the project VM can register a JDK after an earlier inventory query. It sends the selected JDK path and refreshed inventory together in `classpath.onDidLoadProjectClasspath`; the `loadClasspath` reducer updates them in one state transition. Classpath request IDs and `path.relative` checks on filesystem paths reject superseded loads or replies for a project no longer selected, preserving the filesystem-based project identity check. Inventory request IDs reject older replies, including older failures before telemetry or user notification. These guards concern project-settings loading, not every asynchronous operation in Java tooling. [7][9]
+
+A successful empty inventory is published and clears stale runtime choices. A current inventory failure reports telemetry and **Unable to load Java runtimes: ...**, but returns an undefined inventory rather than a successful empty result: a successful classpath load still supplies the actual project JDK path, and the reducer retains the previous inventory when the payload is undefined. Inventory-only refresh replaces runtime choices without changing an unapplied JDK selection or its effective project value; it does not apply settings, clean the workspace, or restart VS Code. [7][9][10]
+
+This is pack-owned project-JDK presentation/synchronization, not a change to language-server launch requirements or automatic tooling-JDK selection. The legacy tabs and tooling guidance above remain separate. The PR references issue [#1443](https://github.com/microsoft/vscode-java-pack/issues/1443); its exact original cache failure and reporter confirmation are not established by these source checks. Merge alone does not establish a released fix. [7][8][10][11]
+
+#### Regression validation
+
+`tests/project-settings.test.js` provides mocked handler, Redux, and static-render checks for late JDK registration, stale inventory success/failure, successful empty inventory, current inventory errors retaining the actual project path, project switches, combined list/path state updates, unapplied-choice preservation, and matching/unlisted/missing selection rendering. These checks are runnable with `node --test tests/project-settings.test.js`; they do not replace execution of real language-server or browser behavior. [10]
+
+Run `autotest run test-plans/java-extension-pack.yaml` for the existing classpath UI plan. It uses stable VS Code, `redhat.java` plus the Java Pack, and the sibling checkout fixture `../../vscode-java/test/resources/projects/eclipse/simple-app`; setup suppresses release notes and the first help view. After language-server readiness and classpath-page opening, the added JDK-tab steps require a real selected, non-disabled runtime option before and after **Refresh JDKs**, with no unavailable-JDK placeholder. The plan retains the non-unmanaged-project **Add Library...** / **Apply Settings** regression and deterministic `.classpath` assertion. This verifies current-JDK availability across refresh, not an injected JDK 21-to-24 startup race. These are inspected test assertions, not independently observed test passes. [11]
+
+References [7]–[11] below are in `microsoft/vscode-java-pack` at full merged/source-tip commit `731f1209b675ce6be1962f6d0092682d1bb1fd8b`, [PR #1777](https://github.com/microsoft/vscode-java-pack/pull/1777); source identity `microsoft/vscode-java-pack#1777:731f1209b675ce6be1962f6d0092682d1bb1fd8b`. All five PR file patches were inspected with single-file paging, PR base/head/merge identities and file count rechecked afterward, and all five final files read at this immutable revision. This reconciles the current project-settings behavior without replacing PR #1768's unrelated tooling/legacy knowledge.
+
+- [7] [`src/project-settings/handlers/ClasspathRequestHandler.ts`](https://github.com/microsoft/vscode-java-pack/blob/731f1209b675ce6be1962f6d0092682d1bb1fd8b/src/project-settings/handlers/ClasspathRequestHandler.ts): `loadProjectClasspath`, `listVmInstalls`, `getVmInstallsFromLS`, `addNewJdk`, and `changeJdk`.
+- [8] [`src/project-settings/assets/classpath/features/components/JdkRuntime.tsx`](https://github.com/microsoft/vscode-java-pack/blob/731f1209b675ce6be1962f6d0092682d1bb1fd8b/src/project-settings/assets/classpath/features/components/JdkRuntime.tsx): `JdkRuntime`, selection synchronization, disabled placeholders, and refresh/browse actions.
+- [9] [`src/project-settings/assets/classpath/features/classpathConfigurationViewSlice.ts`](https://github.com/microsoft/vscode-java-pack/blob/731f1209b675ce6be1962f6d0092682d1bb1fd8b/src/project-settings/assets/classpath/features/classpathConfigurationViewSlice.ts): `loadClasspath`, `listVmInstalls`, and `setJdks` reducers.
+- [10] [`tests/project-settings.test.js`](https://github.com/microsoft/vscode-java-pack/blob/731f1209b675ce6be1962f6d0092682d1bb1fd8b/tests/project-settings.test.js): mocked handler/state and rendered-selection regressions.
+- [11] [`test-plans/java-extension-pack.yaml`](https://github.com/microsoft/vscode-java-pack/blob/731f1209b675ce6be1962f6d0092682d1bb1fd8b/test-plans/java-extension-pack.yaml): setup, project-JDK refresh steps, and retained library/apply assertions. PR #1777's description states the original reporter's API/cache evidence is unavailable; no exact original-cache reproduction is claimed here.
 
 ## Restored legacy runtime tabs
 
