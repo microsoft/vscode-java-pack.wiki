@@ -2,6 +2,14 @@
 
 `microsoft/vscode-java-debug` owns the VS Code-side Java debugger extension. This page records activation/integration boundaries, model-facing Java launch guidance, and the repository team-memory caller; debug-protocol handling remains documented in [Java Debug Server](Java-Debug-Server).
 
+## Version and compatibility metadata
+
+At source revision `de956124522131d135488abd59e7c6305b544ce8`, [PR #1714](https://github.com/microsoft/vscode-java-debug/pull/1714) prepares extension version **0.60.0**. [`package.json` (`version`, `engines.vscode`, `contributes.javaExtensions`)](https://github.com/microsoft/vscode-java-debug/blob/de956124522131d135488abd59e7c6305b544ce8/package.json) declares version `0.60.0`, VS Code compatibility `^1.95.0`, and the Java Debug plugin path `./server/com.microsoft.java.debug.plugin-0.53.2.jar`. The extension version is not the debug-server plugin version.
+
+The [`CHANGELOG.md` 0.60.0 entry dated 2026-10-14](https://github.com/microsoft/vscode-java-debug/blob/de956124522131d135488abd59e7c6305b544ce8/CHANGELOG.md#0600---2026-10-14) indexes the No-Config Debug opt-out and initialization isolation (#1690), terminal PATH/reload fixes (#1641, #1648), and POSIX `debugjava` executability (#1663). This is verified changelog scope, not independent runtime validation of those earlier fixes. The complete #1714 file inventory contains only `CHANGELOG.md`, `package.json`, and `package-lock.json`; it changes version/release metadata, not runtime implementation or the bundled server. Merge and manifest metadata do not establish Marketplace publication, deployment, or executed build/integration tests.
+
+Source identity: `microsoft/vscode-java-debug#1714:de956124522131d135488abd59e7c6305b544ce8`.
+
 ## Passive Java integration during debugger activation
 
 At source revision `bcfde80684ca6c8c626054397dcf0d4b1c1051d4`, [PR #1704](https://github.com/microsoft/vscode-java-debug/pull/1704) separates optional startup integrations from explicit Java activation:
