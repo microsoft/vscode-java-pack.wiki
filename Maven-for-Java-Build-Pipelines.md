@@ -13,6 +13,12 @@ This is pipeline configuration only; it does not establish a product runtime req
 
 At the cited source revision, `.github/workflows/ci.yml` pins `actions/setup-java` to `de7274f081f381c8f8158605e0321c36c376e2e6` (`v6.0.1`) for the Temurin JDK 25 setup steps in both the build and autotest jobs. This records workflow configuration only; it does not show that a CI run completed.
 
+## IssueLens issue-triage workflow
+
+At full source commit `b68f4757cdd533cd64491962b97921a8df7e1a16`, [`.github/workflows/issuelens-run.yml` — `jobs.triage.steps`](https://github.com/microsoft/vscode-maven/blob/b68f4757cdd533cd64491962b97921a8df7e1a16/.github/workflows/issuelens-run.yml) pins `microsoft/IssueLens/.github/actions/issuelens` to `a81d2d96167fc0e69ac631c2edc85f858e693289` with `request-type: issue-loop`. [PR #1227](https://github.com/microsoft/vscode-maven/pull/1227) changes only this action ref from `49df3d97547069f891a68248be6ed722c2aeca2f`; it does not change the team-memory caller below, workflow triggers, permissions, or job settings. This triage invocation is separate from the dispatch-only team-memory workflow.
+
+The complete one-file PR patch and final workflow at the merged/source-tip commit were inspected, with unchanged PR base/head/merge metadata after paging. This establishes the configured action revision, not external action timeout behavior, successful live triage, or deployment; external action implementation was not inspected and no tests were run here. Source identity: `microsoft/vscode-maven#1227:b68f4757cdd533cd64491962b97921a8df7e1a16`.
+
 ## Team-memory maintenance workflow
 
 At `d83e339b4a1cbeb7ba3f39fbabce179786909a23` ([PR #1224](https://github.com/microsoft/vscode-maven/pull/1224)), the Maven repository's [`.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-maven/blob/d83e339b4a1cbeb7ba3f39fbabce179786909a23/.github/workflows/team-memory-post-merge.yml), `on`, `permissions`, and `jobs.dispatch`, configures a dispatch-only caller named **Queue IssueLens Team Memory**:
