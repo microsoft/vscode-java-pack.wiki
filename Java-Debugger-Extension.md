@@ -51,6 +51,12 @@ The same workflow's `concurrency` and `jobs.team-memory` configuration establish
 
 These are caller-configuration facts verified in the workflow at the full source SHA above, not verification of the external action's implementation, Azure federation readiness, a successful live run, or deployment. Source identity: `microsoft/vscode-java-debug#1702:e25d4776586fd38301bb3efdda74f1159331f85f`.
 
+## Repository issue-loop caller
+
+At full merged/source-tip revision `b3d839221455f5388869dfe476d2fc576e3049b4`, [`.github/workflows/issuelens-run.yml`, `jobs.triage.steps`](https://github.com/microsoft/vscode-java-debug/blob/b3d839221455f5388869dfe476d2fc576e3049b4/.github/workflows/issuelens-run.yml) pins `microsoft/IssueLens/.github/actions/issuelens` to `a81d2d96167fc0e69ac631c2edc85f858e693289` with `request-type: issue-loop`. This is a separate caller from the team-memory workflow above. [PR #1716](https://github.com/microsoft/vscode-java-debug/pull/1716) changes only this action pin, from `49df3d97547069f891a68248be6ed722c2aeca2f`; it changes no debugger runtime implementation, workflow triggers, permissions, or team-memory pins.
+
+For triage-stream diagnostics, distinguish the external action's transport behavior from this workflow's configured 20-minute job timeout. The PR describes the pin update as adopting an inactivity-timeout fix; the external implementation and live timeout recovery were not independently verified here. This records the source-backed caller configuration, not proof of a successful triage run or deployment. Source identity: `microsoft/vscode-java-debug#1716:b3d839221455f5388869dfe476d2fc576e3049b4`.
+
 ## Sources
 
 Merged in [`microsoft/vscode-java-debug` PR #1701](https://github.com/microsoft/vscode-java-debug/pull/1701), source revision [`63a6b9b5360ef66bdca2f7ebb32f2ff76384f25a`](https://github.com/microsoft/vscode-java-debug/commit/63a6b9b5360ef66bdca2f7ebb32f2ff76384f25a):
