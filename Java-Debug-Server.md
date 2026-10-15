@@ -22,6 +22,12 @@ Workflow evidence: [`microsoft/java-debug/.github/workflows/team-memory-post-mer
 
 Historical provenance: the former `Update IssueLens Team Memory` configuration documented from [PR #637](https://github.com/microsoft/java-debug/pull/637), source identity `microsoft/java-debug#637:1ed7ca84d30808adb5510dbdb406d88a8a99c858`, used source-local manual PR dispatch, per-push/per-PR concurrency, a 30-minute timeout, and direct `issuelens` invocation. Its [workflow at full source commit `1ed7ca84d30808adb5510dbdb406d88a8a99c858`](https://github.com/microsoft/java-debug/blob/1ed7ca84d30808adb5510dbdb406d88a8a99c858/.github/workflows/team-memory-post-merge.yml) is retained as superseded evidence, not current operation.
 
+## Repository issue-triage action
+
+The separate `Run IssueLens Agent` workflow's `jobs.triage` step invokes `microsoft/IssueLens/.github/actions/issuelens@a81d2d96167fc0e69ac631c2edc85f858e693289` with `request-type: issue-loop`. PR #641 changes only this action pin from `49df3d97547069f891a68248be6ed722c2aeca2f`; it does not modify the team-memory workflow or Java debug-server implementation. The caller's job timeout remains 20 minutes. The PR describes the dependency update as a stream-inactivity timeout fix, but shared-action timeout internals and hosted-service behavior were not independently verified in this source repository; the caller's job timeout is not evidence of either stream inactivity or total-read budgets.
+
+Evidence: [`microsoft/java-debug/.github/workflows/issuelens-run.yml`](https://github.com/microsoft/java-debug/blob/d1548fce5ccabafe186fcc4924b8bcc6b46f387c/.github/workflows/issuelens-run.yml), `jobs.triage.timeout-minutes` and `jobs.triage.steps`, verified at merged/source-tip commit `d1548fce5ccabafe186fcc4924b8bcc6b46f387c`; [PR #641](https://github.com/microsoft/java-debug/pull/641), source identity `microsoft/java-debug#641:d1548fce5ccabafe186fcc4924b8bcc6b46f387c`. The complete one-file PR patch was inspected and metadata rechecked after paging. This records checked-in dependency configuration, not executed validation, a successful triage run, release, or deployment.
+
 ## Provenance
 
 This component entry was added while onboarding `microsoft/java-debug` after [PR #635](https://github.com/microsoft/java-debug/pull/635). The behavior above was verified against source commit `7a625c6ff35f95e92ce232fcf6f0af64b9ce715b`:
