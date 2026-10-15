@@ -65,6 +65,12 @@ PR #1775 supersedes only the coordinator's source-read authentication described 
 
 This supersedes the PR #1763 configuration: `Update IssueLens Team Memory` previously invoked `issuelens` directly at `2b5317815e15179899014a02c41678620ce2d390`, retained manual PR dispatch in the source workflow, and used the legacy gate and per-range/per-PR concurrency. Use the coordinator entry point above rather than that historical recovery route. [1][3][4]
 
+## Issue triage action revision
+
+The separate issue-triage caller, `.github/workflows/issueLens-run.yml`, `jobs.triage.steps` (**Run IssueLens issue loop**), invokes `microsoft/IssueLens/.github/actions/issuelens` with `request-type: issue-loop`, now pinned to `a81d2d96167fc0e69ac631c2edc85f858e693289` instead of `49df3d97547069f891a68248be6ed722c2aeca2f`. PR #1780 changes only this pin; it does not change the triage job's existing 20-minute timeout, triggers, permissions or inputs, nor the independent team-memory workflows above.
+
+Source: `microsoft/vscode-java-pack`, [`.github/workflows/issueLens-run.yml`](https://github.com/microsoft/vscode-java-pack/blob/68fde57c3a5cd13ac932791b65fe9de1b45298f9/.github/workflows/issueLens-run.yml), `jobs.triage`; full merged/push-after/source-tip commit `68fde57c3a5cd13ac932791b65fe9de1b45298f9`, [PR #1780](https://github.com/microsoft/vscode-java-pack/pull/1780), source identity `microsoft/vscode-java-pack#1780:68fde57c3a5cd13ac932791b65fe9de1b45298f9`. The complete one-file PR patch was inspected with single-file paging, identities were stable on the post-paging PR read, and final workflow content was verified at this revision. The PR describes the pin as a client-side stream-timeout fix; external action timeout internals were not independently verified in this source-scoped review. This records caller configuration, not a live triage result, agent redeployment, or proof that stream disconnects are eliminated.
+
 ## Source
 
 - [1] [`microsoft/vscode-java-pack/.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-java-pack/blob/7c60d51b73fad09b2e89771ac162956a8ad7f994/.github/workflows/team-memory-post-merge.yml), `on` and `jobs.dispatch`, full source commit `7c60d51b73fad09b2e89771ac162956a8ad7f994`, PR #1769.
