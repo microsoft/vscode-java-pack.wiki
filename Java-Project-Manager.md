@@ -34,9 +34,9 @@ At source commit `5a62e6664de42701234dda83043400caa6797a05`, [PR #1108](https://
 
 ## Issue triage automation
 
-Verified at merged/source-tip commit `a9671ce1769852c55bee9e821e4889f9223b8325`, [PR #1109](https://github.com/microsoft/vscode-java-dependency/pull/1109); source identity `microsoft/vscode-java-dependency#1109:a9671ce1769852c55bee9e821e4889f9223b8325`:
+Verified at merged/source-tip commit `8a988512c1c2e59b93419bb7cb4bf60e1d842b48`, [PR #1111](https://github.com/microsoft/vscode-java-dependency/pull/1111); source identity `microsoft/vscode-java-dependency#1111:8a988512c1c2e59b93419bb7cb4bf60e1d842b48`:
 
-[`.github/workflows/issuelens-run.yml`](https://github.com/microsoft/vscode-java-dependency/blob/a9671ce1769852c55bee9e821e4889f9223b8325/.github/workflows/issuelens-run.yml), `jobs.triage`, pins the IssueLens issue-loop action to `microsoft/IssueLens/.github/actions/issuelens@a81d2d96167fc0e69ac631c2edc85f858e693289`, replacing `49df3d97547069f891a68248be6ed722c2aeca2f`. The complete one-file PR changes only this action reference; it does not change the separate team-memory/coordinator workflows. The triage job retains its configured 20-minute Actions timeout. This is consumer workflow configuration, not verification of external action internals, HTTP stream timeout behavior, or a successful live triage run.
+[`.github/workflows/issuelens-run.yml`](https://github.com/microsoft/vscode-java-dependency/blob/8a988512c1c2e59b93419bb7cb4bf60e1d842b48/.github/workflows/issuelens-run.yml), `jobs.triage`, invokes `microsoft/IssueLens/.github/actions/issuelens@main` for the IssueLens issue loop instead of the previously pinned `a81d2d96167fc0e69ac631c2edc85f858e693289` revision. The complete one-file PR changes only this action reference; the event filters, permissions, inputs, separate team-memory/coordinator workflows, and configured 20-minute triage timeout are unchanged. Using `@main` tracks the action repository's moving branch rather than an immutable revision. This is consumer workflow configuration, not verification of external action internals, the contents currently served by that branch, or a successful live triage run.
 
 ## Team-memory workflow and recovery
 
