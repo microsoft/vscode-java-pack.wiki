@@ -15,6 +15,10 @@ Welcome to the vscode-java-pack wiki!
 - [Java Test Runner](Java-Test-Runner) — older-preview JUnit discovery, integration-test profile, CI Java runtime, and language-server failure logs.
 - [Maven Extension](Maven-Extension) — dependency/effective-POM documents, workspace trust, background launch guards, and cache/concurrency boundaries.
 
+## Troubleshooting
+
+- [Troubleshooting](Troubleshooting) — symptom-to-component guidance, including Gradle BSP importer metadata, output-path, and workspace-project diagnostics.
+
 ## Validation
 
 - [Development and Validation](Development-and-Validation) — Java Pack Java 27 AutoTest coverage, project toolchains, and E2E diagnostic artifacts.
