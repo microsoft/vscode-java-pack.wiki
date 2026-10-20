@@ -57,6 +57,10 @@ At full merged/source-tip revision `b3d839221455f5388869dfe476d2fc576e3049b4`, [
 
 For triage-stream diagnostics, distinguish the external action's transport behavior from this workflow's configured 20-minute job timeout. The PR describes the pin update as adopting an inactivity-timeout fix; the external implementation and live timeout recovery were not independently verified here. This records the source-backed caller configuration, not proof of a successful triage run or deployment. Source identity: `microsoft/vscode-java-debug#1716:b3d839221455f5388869dfe476d2fc576e3049b4`.
 
+### Removed legacy AI-triage workflows
+
+At full merged/source-tip revision `73888ceed24ebc9ea7dbd32d637562eb322f997b`, [PR #1718](https://github.com/microsoft/vscode-java-debug/pull/1718) removes the deprecated [`.github/workflows/triage-agent.yml`](https://github.com/microsoft/vscode-java-debug/blob/427c708ebbb3d5fc228e6ddc46f6810cfe857ccb/.github/workflows/triage-agent.yml) and [`.github/workflows/triage-all-open-issues.yml`](https://github.com/microsoft/vscode-java-debug/blob/427c708ebbb3d5fc228e6ddc46f6810cfe857ccb/.github/workflows/triage-all-open-issues.yml). The first had handled newly opened or manually selected issues through an Azure Function; the second manually enumerated open issues and dispatched the first workflow. Their removal does not remove the separate IssueLens issue-loop caller documented above, which remains in the final `.github/workflows` directory. The complete two-file PR consists only of these deletions; this establishes repository workflow configuration, not removal of stored secrets or external services, and not a successful replacement triage run. Source identity: `microsoft/vscode-java-debug#1718:73888ceed24ebc9ea7dbd32d637562eb322f997b`.
+
 ## Sources
 
 Merged in [`microsoft/vscode-java-debug` PR #1701](https://github.com/microsoft/vscode-java-debug/pull/1701), source revision [`63a6b9b5360ef66bdca2f7ebb32f2ff76384f25a`](https://github.com/microsoft/vscode-java-debug/commit/63a6b9b5360ef66bdca2f7ebb32f2ff76384f25a):
