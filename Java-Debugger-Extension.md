@@ -40,16 +40,14 @@ This is extension-side tool and guidance behavior, not a claim about Java Debug 
 
 ## Repository team-memory caller
 
-At source revision `e25d4776586fd38301bb3efdda74f1159331f85f`, [PR #1702](https://github.com/microsoft/vscode-java-debug/pull/1702) changes [`.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-java-debug/blob/e25d4776586fd38301bb3efdda74f1159331f85f/.github/workflows/team-memory-post-merge.yml) from a closed-PR trigger to `push` on `main`. The workflow also retains manual recovery through `workflow_dispatch` with a required string `pull_request_number` input.
+At full merged/source-tip revision `1ee5073f4d9b6e443a85e270cb75ffec6965c4b0`, [`.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-java-debug/blob/1ee5073f4d9b6e443a85e270cb75ffec6965c4b0/.github/workflows/team-memory-post-merge.yml) queues reconciliation through the coordinator repository:
 
-The same workflow's `concurrency` and `jobs.team-memory` configuration establish:
+- The only trigger is a push to the static `main` filter. The job additionally requires the opt-in variable, the expected source repository, the live default-branch ref, a push event whose workflow revision equals the pushed SHA, and a non-created, non-deleted, non-forced event.
+- Top-level permissions are empty. The job runs on `ubuntu-latest` with a 10-minute timeout.
+- The first step creates a GitHub App token scoped to `microsoft/vscode-java-pack`, requesting repository contents read and Actions write permissions. [PR #1719](https://github.com/microsoft/vscode-java-debug/pull/1719) changes only this step's `actions/create-github-app-token` pin from v3.2.0 to v3.3.0; it does not change the step's inputs or requested permissions.
+- The second step calls `microsoft/IssueLens/.github/actions/queue-team-memory@a81d2d96167fc0e69ac631c2edc85f858e693289`. It supplies the token, coordinator repository `microsoft/vscode-java-pack`, workflow `team-memory-coordinator.yml`, ref `main`, and source repository/run plus push-before/push-after metadata.
 
-- Opt-in requires `ISSUELENS_TEAM_MEMORY_ENABLED == 'true'`; the run ref must match the repository's live default branch, and the event must be `push` or `workflow_dispatch`. The static push filter remains `main`.
-- Concurrency groups retain the repository-scoped `issuelens-…-team-memory-…` prefix, using the push's `after` SHA, then the manual PR number, then the run ID. `cancel-in-progress` remains `false`.
-- The job runs on `ubuntu-latest` with a 30-minute timeout. Its sole step calls `microsoft/IssueLens/.github/actions/issuelens@2b5317815e15179899014a02c41678620ce2d390` with `request-type: team-memory` and the manual PR input; there is no checkout step.
-- Top-level permissions are empty; job permissions are `contents: read`, `pull-requests: read`, and `id-token: write`. Existing Azure/agent secret references remain wired to the action, with `output-mode: activity` and `summary-mode: status`.
-
-These are caller-configuration facts verified in the workflow at the full source SHA above, not verification of the external action's implementation, Azure federation readiness, a successful live run, or deployment. Source identity: `microsoft/vscode-java-debug#1702:e25d4776586fd38301bb3efdda74f1159331f85f`.
+These are source-backed caller and token-scope facts, not verification of the external actions, App installation readiness, a successful coordinator run, release, or deployment. PR #1719 also updates the separate CI workflow's `actions/setup-java` pin while retaining JDK 21/Temurin and the existing build/test flow; that dependency refresh does not change debugger behavior or the documented validation entry points. Source identity: `microsoft/vscode-java-debug#1719:1ee5073f4d9b6e443a85e270cb75ffec6965c4b0`.
 
 ## Repository issue-loop caller
 
