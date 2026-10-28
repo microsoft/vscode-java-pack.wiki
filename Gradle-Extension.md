@@ -144,6 +144,12 @@ At source commit `1ac4b9733133abc1ef9c31ea09c7b562c3e8800e`, [PR #1958](https://
 
 All current caller details above were verified in the linked workflow at the full source SHA, which is also the supplied push-after/source-tip revision. The complete one-file PR patch changes authentication only; retained gates and dispatch wiring are context, not features introduced by #1958. Maintenance inspected source and rechecked PR identities after paging; it did not execute tests, mint a dispatch token, or validate a live Gradle dispatch. Referenced configuration names do not establish that values or App installation permissions are configured, and this merge does not establish deployment or end-to-end delivery. External action internals and coordinator implementation were not revalidated.
 
+### Issue-triage action pin
+
+At full merged commit `bcba2efeee8a16f3ce81b69e7aacb43d5cf8ad24`, [PR #1977](https://github.com/microsoft/vscode-gradle/pull/1977) changes the `Invoke IssueLens agent` step in [`.github/workflows/issuelens-issue-triage.yml`](https://github.com/microsoft/vscode-gradle/blob/bcba2efeee8a16f3ce81b69e7aacb43d5cf8ad24/.github/workflows/issuelens-issue-triage.yml) from the mutable `microsoft/IssueLens/.github/actions/issuelens@main` reference to immutable commit `c431d42dddf4e6bf20329b0ac96dbd8a4bf04006`. The final file at later source tip `7bdaf4b34f3c6d77246f4bfb4b07a9d151def520` retains the same blob and pin. Source identity: `microsoft/vscode-gradle#1977:bcba2efeee8a16f3ce81b69e7aacb43d5cf8ad24`.
+
+The complete one-file PR changes only that action reference; the workflow's issue-open/reopen and manual triggers, positive issue-number validation, permissions, concurrency, inputs, and explicit no-assignment/no-closing triage contract remain unchanged. This records repository automation and supply-chain pinning, not a Gradle runtime change, validation of the external action's internals, proof of successful triage writes, release, or deployment.
+
 ### Historical direct-agent caller (superseded)
 
 The following retained account describes the older PR #1943 snapshot only; its manual recovery, permissions, action, concurrency, and timeout must not be applied to the current dispatcher above.
