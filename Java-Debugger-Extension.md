@@ -24,6 +24,14 @@ At source revision `bcfde80684ca6c8c626054397dcf0d4b1c1051d4`, [PR #1704](https:
 
 Source identity: `microsoft/vscode-java-debug#1704:bcfde80684ca6c8c626054397dcf0d4b1c1051d4`.
 
+## Windows process discovery
+
+At full merged/source-tip revision `a114556f000e60fa2bf48924829d0b1118f0eac5`, [PR #1722](https://github.com/microsoft/vscode-java-debug/pull/1722) changes the extension-side Windows process enumerator in [`src/processTree.ts` (`getProcesses`)](https://github.com/microsoft/vscode-java-debug/blob/a114556f000e60fa2bf48924829d0b1118f0eac5/src/processTree.ts). On Windows it now starts the system Windows PowerShell executable with `-NoLogo`, `-NoProfile`, and `-NonInteractive`, hides the window, and obtains command line, parent PID, and PID through `Get-CimInstance Win32_Process`; it no longer invokes `WMIC.exe` or requests the unused creation date.
+
+The PowerShell script requests UTF-8 output when the existing console code page is not UTF-8. It changes the encoding only in Full Language mode; under Constrained Language with a legacy code page it fails with guidance to attach using `hostName` and `port` instead. `$ErrorActionPreference = 'Stop'` also makes CIM errors terminate discovery. The line aggregator preserves incomplete data across chunks before parsing, including UTF-8 command lines split between chunks. `getProcessTree` continues to catch process-enumeration failures and return `undefined`, so the script's error text is not guaranteed to be surfaced by every caller.
+
+[`test/processTree.test.ts`](https://github.com/microsoft/vscode-java-debug/blob/a114556f000e60fa2bf48924829d0b1118f0eac5/test/processTree.test.ts) covers the PowerShell path and flags, hidden-window option, split Unicode output, launch/stderr/exit failures, Full versus Constrained Language encoding behavior, and terminating CIM errors. These are inspected test assertions; this maintenance review did not execute them, reproduce a Windows environment, or establish release/deployment. Source identity: `microsoft/vscode-java-debug#1722:a114556f000e60fa2bf48924829d0b1118f0eac5`.
+
 ## Model-facing Java launch failure policy
 
 At source revision `63a6b9b5360ef66bdca2f7ebb32f2ff76384f25a`, the extension's Java launch context and `java-launch-troubleshooting` skill direct run/launch requests to the debugger language-model tools. For `debug_java_application`:
