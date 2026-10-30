@@ -9,6 +9,12 @@ The Maven for Java Azure Pipelines use JDK 25 for the affected validation, CI bu
 
 This is pipeline configuration only; it does not establish a product runtime requirement or a release/deployment state.
 
+## Azure Pipelines SDL registry isolation
+
+At full merged/source-tip commit `6af9d72d0cda5acb28f7bcfe6c4d47add90659ba`, [PR #1235](https://github.com/microsoft/vscode-maven/pull/1235) configures `extends.parameters.sdl.sourceAnalysisVariablesToReset` with `npm_config_registry` in [`.azure-pipelines/ci.yml`](https://github.com/microsoft/vscode-maven/blob/6af9d72d0cda5acb28f7bcfe6c4d47add90659ba/.azure-pipelines/ci.yml), [`.azure-pipelines/nightly.yml`](https://github.com/microsoft/vscode-maven/blob/6af9d72d0cda5acb28f7bcfe6c4d47add90659ba/.azure-pipelines/nightly.yml), and [`.azure-pipelines/rc.yml`](https://github.com/microsoft/vscode-maven/blob/6af9d72d0cda5acb28f7bcfe6c4d47add90659ba/.azure-pipelines/rc.yml). The SDL source-analysis phase therefore resets that npm registry variable rather than inheriting the build jobs' repository-wide CFS registry configuration; the existing CFS variable templates and build steps remain configured separately.
+
+The complete three-file PR inventory and each pipeline file before and after the merge were inspected, and unchanged PR base/head/merge metadata was verified after paging. This records pipeline configuration only: no Guardian/feed-authentication execution, successful hosted run, release, or deployment was independently verified. Source identity: `microsoft/vscode-maven#1235:6af9d72d0cda5acb28f7bcfe6c4d47add90659ba`.
+
 ## GitHub Actions UI-test workflow
 
 At full merged/source-tip commit `60780248ab82fba873f45bbfdfd0a1a1a483c0ba`, [`.github/workflows/ci.yml`](https://github.com/microsoft/vscode-maven/blob/60780248ab82fba873f45bbfdfd0a1a1a483c0ba/.github/workflows/ci.yml) pins `actions/setup-java` to `b843ebf9b913146b38da2eaa7aeddf76074ae1ad` (`v6.1.0`) for the Temurin JDK 25 setup steps in both the build and autotest jobs. [PR #1231](https://github.com/microsoft/vscode-maven/pull/1231) changes only those two action references, superseding the `v6.0.1` configuration recorded by PR #1219. The complete one-file PR inventory and the workflow before and after the merge were inspected, and PR identity was rechecked after paging. This records workflow configuration only; no CI run was executed or independently verified here. Source identity: `microsoft/vscode-maven#1231:60780248ab82fba873f45bbfdfd0a1a1a483c0ba`.
