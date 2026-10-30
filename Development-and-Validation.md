@@ -1,5 +1,13 @@
 # Development and Validation
 
+## Java Pack: SDL source-analysis registry isolation
+
+At full merged/source-tip commit `caf653f51598762e9dd3d0878a38fd1c2a587671`, the Java Pack CI, nightly, and release-candidate Azure Pipeline definitions set `extends.parameters.sdl.sourceAnalysisVariablesToReset` to `npm_config_registry`. The global `/.azure-pipelines/npm-cfs-variables.yml@self` import and Build-stage `/.azure-pipelines/npm-cfs.yml@self` use remain configured, so the reset is scoped to SDL source analysis rather than removing the repository's CFS-backed npm setup from build jobs.
+
+The complete three-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `e9526f180260a4f9ed682c34953af35c66ca6937` show that each pipeline only adds this SDL reset configuration; existing pools, stages, Node versions, build/package/signing steps, and triggers remain unchanged. This documents source configuration, not an independently observed pipeline run, Guardian/feed authentication result, release, or deployment.
+
+Sources: `microsoft/vscode-java-pack`, [`.azure-pipelines/ci.yml`](https://github.com/microsoft/vscode-java-pack/blob/caf653f51598762e9dd3d0878a38fd1c2a587671/.azure-pipelines/ci.yml), [`.azure-pipelines/nightly.yml`](https://github.com/microsoft/vscode-java-pack/blob/caf653f51598762e9dd3d0878a38fd1c2a587671/.azure-pipelines/nightly.yml), and [`.azure-pipelines/rc.yml`](https://github.com/microsoft/vscode-java-pack/blob/caf653f51598762e9dd3d0878a38fd1c2a587671/.azure-pipelines/rc.yml); [PR #1789](https://github.com/microsoft/vscode-java-pack/pull/1789), source identity `microsoft/vscode-java-pack#1789:caf653f51598762e9dd3d0878a38fd1c2a587671`.
+
 ## Java Pack: Java 27 UI validation
 
 These are source-backed test assertions and CI configuration in `microsoft/vscode-java-pack`, not independently observed test passes, released Java support, or a language-server implementation change. Verified at full merged/source-tip commit `eb203464c082d7aa98d15202236a8bdeb91b3b56`, [PR #1767](https://github.com/microsoft/vscode-java-pack/pull/1767). The existing [Test Plan](Test-Plan) remains the manual feature checklist; [Java Pack](Java-Pack) owns this automated-validation entry point.
