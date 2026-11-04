@@ -1,5 +1,11 @@
 # Troubleshooting
 
+## Browsing a non-Java Maven parent logs source-entry inspection failures
+
+If expanding or refreshing physical folders under a Maven `packaging=pom` parent logs `Failed to inspect Java source entries` together with Java-model error 969, distinguish the existing Eclipse project from a Java-model project: the parent may intentionally have no Java nature. At source commit `4b6386c11754147212546a44bb0f136315c17bb8` ([`microsoft/vscode-java-dependency` PR #1120](https://github.com/microsoft/vscode-java-dependency/pull/1120)), [`ResourceSet.containsSourceClasspathEntry`](https://github.com/microsoft/vscode-java-dependency/blob/4b6386c11754147212546a44bb0f136315c17bb8/jdtls.ext/com.microsoft.jdtls.ext.core/src/com/microsoft/jdtls/ext/core/parser/ResourceSet.java) uses `ProjectUtils.getJavaProject` to stop Java classpath inspection when the project lacks Java nature, while ordinary folders remain visible. The source change does not add Java nature, alter Maven resolution, or by itself establish Marketplace release availability.
+
+The accompanying [`java-dep-source-entry-inspection.yaml`](https://github.com/microsoft/vscode-java-dependency/blob/4b6386c11754147212546a44bb0f136315c17bb8/test/e2e-plans/java-dep-source-entry-inspection.yaml) checks the full copied JDTLS log, not only rendered Output-channel lines. See [Java Project Manager: Non-Java project source-folder inspection](Java-Project-Manager#non-java-project-source-folder-inspection) for the implementation boundary and validation scope. Source identity: `microsoft/vscode-java-dependency#1120:4b6386c11754147212546a44bb0f136315c17bb8`.
+
 ## Gradle BSP importer: malformed or unmapped model data
 
 This section concerns the JDTLS Gradle Build Server importer adapter in `microsoft/vscode-gradle`, not the task service or the separate Gradle Build Server implementation. Evidence is pinned to merged/source-tip commit `608fdad0e7a22bbcd70c05edc396783ca97b6c9f`, [PR #1931](https://github.com/microsoft/vscode-gradle/pull/1931). Source identity: `microsoft/vscode-gradle#1931:608fdad0e7a22bbcd70c05edc396783ca97b6c9f`.
