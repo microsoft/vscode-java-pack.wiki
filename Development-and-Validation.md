@@ -26,6 +26,14 @@ The complete three-file PR inventory matched the PR's changed-file count. Full-f
 
 Sources: `microsoft/vscode-java-debug`, [`.azure-pipelines/ci.yml`](https://github.com/microsoft/vscode-java-debug/blob/e0a2b4042adc5dcb156d9ca3a57153bbc9723fde/.azure-pipelines/ci.yml), [`.azure-pipelines/nightly.yml`](https://github.com/microsoft/vscode-java-debug/blob/e0a2b4042adc5dcb156d9ca3a57153bbc9723fde/.azure-pipelines/nightly.yml), and [`.azure-pipelines/rc.yml`](https://github.com/microsoft/vscode-java-debug/blob/e0a2b4042adc5dcb156d9ca3a57153bbc9723fde/.azure-pipelines/rc.yml); [PR #1727](https://github.com/microsoft/vscode-java-debug/pull/1727), source identity `microsoft/vscode-java-debug#1727:e0a2b4042adc5dcb156d9ca3a57153bbc9723fde`.
 
+## Java Debugger Extension: CI JDK setup action
+
+At full merged/source-tip commit `d54fa437b41b8f430de4f97ac79da455e748d4dc`, the Linux, Windows, and macOS jobs in the Java Debugger Extension CI workflow pin `actions/setup-java` v6.2.0 at `77dd5b2ce225ea11469928ac317850245a74ae78`. All three jobs retain JDK 21 with the Temurin distribution and their existing install, lint, package, test, and failure-log steps.
+
+The complete one-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `e0a2b4042adc5dcb156d9ca3a57153bbc9723fde` show that only the three identical setup-action references and version comments changed from v6.1.0. This records configured CI dependency usage, not an independently observed workflow pass, release, deployment, or debugger behavior change.
+
+Source: `microsoft/vscode-java-debug`, [`.github/workflows/build.yml`, `jobs`](https://github.com/microsoft/vscode-java-debug/blob/d54fa437b41b8f430de4f97ac79da455e748d4dc/.github/workflows/build.yml); [PR #1729](https://github.com/microsoft/vscode-java-debug/pull/1729), source identity `microsoft/vscode-java-debug#1729:d54fa437b41b8f430de4f97ac79da455e748d4dc`.
+
 ## Java Pack: Java 27 UI validation
 
 These are source-backed test assertions and CI configuration in `microsoft/vscode-java-pack`, not independently observed test passes, released Java support, or a language-server implementation change. Verified at full merged/source-tip commit `eb203464c082d7aa98d15202236a8bdeb91b3b56`, [PR #1767](https://github.com/microsoft/vscode-java-pack/pull/1767). The existing [Test Plan](Test-Plan) remains the manual feature checklist; [Java Pack](Java-Pack) owns this automated-validation entry point.
