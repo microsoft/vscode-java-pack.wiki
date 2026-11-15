@@ -42,6 +42,14 @@ The complete one-file PR inventory matched the PR's changed-file count. Full-fil
 
 Source: `microsoft/java-debug`, [`.github/workflows/build.yml`, `jobs`](https://github.com/microsoft/java-debug/blob/c95a52bddf3e9fe8415ad96998c3c7855d7af811/.github/workflows/build.yml); [PR #650](https://github.com/microsoft/java-debug/pull/650), source identity `microsoft/java-debug#650:c95a52bddf3e9fe8415ad96998c3c7855d7af811`.
 
+## Java Pack: E2E JDK setup action
+
+At full merged/source-tip commit `8792ab96f4454e8ff6667544880a84546e060be6`, the Java Pack E2E workflow pins `actions/setup-java` v6.2.0 at `77dd5b2ce225ea11469928ac317850245a74ae78` in its Java 27, Java 25, and Java 21 setup steps. The existing plan conditions, Temurin distribution, and configured Java versions remain unchanged.
+
+The complete one-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `735cbc4e4b7e22c9b0378d40e411d0bc85a6a2cd` show that only the three identical setup-action references and version comments changed from v6.1.0. This records configured E2E dependency usage, not an independently observed workflow pass, release, deployment, or Java support change.
+
+Source: `microsoft/vscode-java-pack`, [`.github/workflows/e2e-autotest.yml`, `jobs.e2e-test.steps`](https://github.com/microsoft/vscode-java-pack/blob/8792ab96f4454e8ff6667544880a84546e060be6/.github/workflows/e2e-autotest.yml); [PR #1796](https://github.com/microsoft/vscode-java-pack/pull/1796), source identity `microsoft/vscode-java-pack#1796:8792ab96f4454e8ff6667544880a84546e060be6`.
+
 ## Java Pack: Java 27 UI validation
 
 These are source-backed test assertions and CI configuration in `microsoft/vscode-java-pack`, not independently observed test passes, released Java support, or a language-server implementation change. Verified at full merged/source-tip commit `eb203464c082d7aa98d15202236a8bdeb91b3b56`, [PR #1767](https://github.com/microsoft/vscode-java-pack/pull/1767). The existing [Test Plan](Test-Plan) remains the manual feature checklist; [Java Pack](Java-Pack) owns this automated-validation entry point.
