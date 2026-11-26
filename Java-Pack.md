@@ -38,6 +38,16 @@ See [Java Runtime Requirements](Java-Runtime-Requirements) for the shared toolin
 
 ## Team-memory maintenance workflow
 
+### Current bridge-routed configuration
+
+At full merged/source-tip commit `425ef592648f05582b1586e4dbf9eb670e89e77e`, Java Pack still separates source-push dispatch from central reconciliation, but both jobs now require a protected default-branch ref. The push dispatcher remains opt-in through `ISSUELENS_TEAM_MEMORY_COORDINATOR_ENABLED`, rejects created, deleted, and forced pushes, and invokes `queue-team-memory` at immutable IssueLens revision `b88dadd40754d640cbb82f4d9a5e9d36e8386981`. [9]
+
+The manually dispatched coordinator also requires the protected default branch and now admits only `source_repository == 'microsoft/vscode-java-pack'`. Its source map contains only Java Pack repository ID `104967329`, and it passes the source repository as the fixed Java Pack name. The 45-minute job invokes `issuelens` at the same immutable revision with `request-type: team-memory`, `transport: bridge`, and `ISSUELENS_BRIDGE_URL`; the former Azure client, tenant, subscription, agent URL, and agent scope inputs are no longer present. Existing source-run/range and merged-PR inputs, fixed wiki concurrency group, read/OIDC permissions, and activity/status receipt modes remain configured. These source settings do not prove that the opt-in flag is enabled, the secret or App permissions are available, a dispatch succeeded, or a wiki update was published. [9]
+
+The pre-bridge subsections below are retained as historical provenance and are superseded where they conflict with this current configuration.
+
+### Historical pre-bridge configuration
+
 Java Pack separates source-push dispatch from central reconciliation. Both workflows require `ISSUELENS_TEAM_MEMORY_COORDINATOR_ENABLED == 'true'`, repository `microsoft/vscode-java-pack`, and a ref matching the repository's default branch. The legacy `ISSUELENS_TEAM_MEMORY_ENABLED` gate no longer activates this caller. These are repository workflow configurations, not proof of enablement, deployment, or successful wiki publication. [1][2]
 
 ### Source-push dispatcher
@@ -83,7 +93,11 @@ At source commit `8acf5212072dd7d9d03cd0b94d29d767f750bcd2`, the deprecated `.gi
 
 The complete PR #1784 inventory contains only those two deletions, matching the PR's two changed files; both files were inspected at parent commit `5806c1296586666f78c8e67d685e26568292978f`, their absence and the surviving IssueLens caller were verified at the merged push-after/source-tip commit, and stable PR metadata was rechecked after manifest paging. [7]
 
-## Issue triage action revision
+## Issue triage bridge routing
+
+At full merged/source-tip commit `425ef592648f05582b1586e4dbf9eb670e89e77e`, `.github/workflows/issueLens-run.yml` retains opened/reopened issue, human issue-comment, and manual single-issue triggers plus per-issue serialization. The triage job now also requires repository `microsoft/vscode-java-pack` and a protected default-branch ref, runs with a 45-minute timeout and only `issues: read` plus `id-token: write`, and resolves the issue number from the manual input or event. Its sole step invokes `microsoft/IssueLens/.github/actions/issuelens` at immutable revision `b88dadd40754d640cbb82f4d9a5e9d36e8386981` with `request-type: issue-loop`, `transport: bridge`, and `ISSUELENS_BRIDGE_URL`; the former Azure and direct-agent inputs are absent. This records caller configuration, not successful bridge admission, triage execution, issue mutation, deployment, or secret availability. [9]
+
+### Historical issue triage action revisions
 
 The separate issue-triage caller, `.github/workflows/issueLens-run.yml`, `jobs.triage.steps` (**Run IssueLens issue loop**), invokes `microsoft/IssueLens/.github/actions/issuelens` with `request-type: issue-loop` at immutable commit `c431d42dddf4e6bf20329b0ac96dbd8a4bf04006`. PR #1788 pins both this caller and the central coordinator after PR #1782 had moved them to `@main`. Complete before/after reads at the merged revision confirm that PR #1788 changes only those two references; triggers, gates, permissions, timeouts, concurrency, inputs, and action parameters remain unchanged. This does not change the source-push dispatcher's separate `queue-team-memory` action reference or establish external action behavior, successful execution, or deployment. [8]
 
@@ -92,6 +106,8 @@ Historical provenance: PR #1780 previously changed only the triage pin from `49d
 Historical source: `microsoft/vscode-java-pack`, [`.github/workflows/issueLens-run.yml`](https://github.com/microsoft/vscode-java-pack/blob/68fde57c3a5cd13ac932791b65fe9de1b45298f9/.github/workflows/issueLens-run.yml), `jobs.triage`; full merged/push-after/source-tip commit `68fde57c3a5cd13ac932791b65fe9de1b45298f9`, [PR #1780](https://github.com/microsoft/vscode-java-pack/pull/1780), source identity `microsoft/vscode-java-pack#1780:68fde57c3a5cd13ac932791b65fe9de1b45298f9`. The complete one-file PR patch was inspected with single-file paging, identities were stable on the post-paging PR read, and final workflow content was verified at this revision. The PR describes the pin as a client-side stream-timeout fix; external action timeout internals were not independently verified in this source-scoped review. This records caller configuration, not a live triage result, agent redeployment, or proof that stream disconnects are eliminated.
 
 ## Source
+
+- [9] `microsoft/vscode-java-pack`, [`.github/workflows/issueLens-run.yml`](https://github.com/microsoft/vscode-java-pack/blob/425ef592648f05582b1586e4dbf9eb670e89e77e/.github/workflows/issueLens-run.yml), `jobs.triage`; [`.github/workflows/team-memory-coordinator.yml`](https://github.com/microsoft/vscode-java-pack/blob/425ef592648f05582b1586e4dbf9eb670e89e77e/.github/workflows/team-memory-coordinator.yml), `jobs.reconcile`; and [`.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-java-pack/blob/425ef592648f05582b1586e4dbf9eb670e89e77e/.github/workflows/team-memory-post-merge.yml), `jobs.dispatch`; full merged/source-tip commit `425ef592648f05582b1586e4dbf9eb670e89e77e`, [PR #1797](https://github.com/microsoft/vscode-java-pack/pull/1797), source identity `microsoft/vscode-java-pack#1797:425ef592648f05582b1586e4dbf9eb670e89e77e`. The complete three-path manifest matched the PR changed-file count, PR identity was stable after paging, and all final workflows were verified at the merged revision. This records source configuration only; the PR and source do not establish enablement, secret/App readiness, workflow success, bridge deployment, issue mutation, or wiki publication.
 
 - [8] `microsoft/vscode-java-pack`, [`.github/workflows/issueLens-run.yml`](https://github.com/microsoft/vscode-java-pack/blob/bd02f2050c72a6b3716766cb58e0175dec7feb3c/.github/workflows/issueLens-run.yml), `jobs.triage.steps`, and [`.github/workflows/team-memory-coordinator.yml`](https://github.com/microsoft/vscode-java-pack/blob/bd02f2050c72a6b3716766cb58e0175dec7feb3c/.github/workflows/team-memory-coordinator.yml), `jobs.reconcile.steps`; full merged/push-after/source-tip commit `bd02f2050c72a6b3716766cb58e0175dec7feb3c`, [PR #1788](https://github.com/microsoft/vscode-java-pack/pull/1788), source identity `microsoft/vscode-java-pack#1788:bd02f2050c72a6b3716766cb58e0175dec7feb3c`. The complete two-path manifest matched the PR's two changed files, PR identity was stable after paging, and both workflows were compared at parent `99117f0782024eb94a0ad6f42a891c02224b9909` and the merged revision. The only source changes are the two action references from `@main` to the full pin.
 
