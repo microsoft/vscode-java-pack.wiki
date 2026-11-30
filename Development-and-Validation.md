@@ -36,11 +36,11 @@ Source: `microsoft/vscode-java-debug`, [`.github/workflows/build.yml`, `jobs`](h
 
 ## Java Debug Server: CI JDK setup action
 
-At full merged/source-tip commit `c95a52bddf3e9fe8415ad96998c3c7855d7af811`, the Linux, Windows, and macOS jobs in the Java Debug Server CI workflow pin `actions/setup-java` v6.2.0 at `77dd5b2ce225ea11469928ac317850245a74ae78`. All three jobs retain JDK 21 with the Temurin distribution and their existing Maven verify and Checkstyle steps.
+At full merged/push-after/source-tip commit `f29e0110bc2871d8b3aa0478dd8386b987b1e0c2`, the Linux, Windows, and macOS jobs in the Java Debug Server CI workflow pin `actions/setup-java` v6.3.0 at `d1374f8ac74474200d16ef8ecee22c7ae7a51880`. All three jobs retain JDK 21 with the Temurin distribution and their existing Maven verify and Checkstyle steps.
 
-The complete one-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `7d62d358447e113d78ba3dedb1762840f9c67bb1` show that only the three identical setup-action references and version comments changed from v6.1.0. This records configured CI dependency usage, not an independently observed workflow pass, release, deployment, or debug-server behavior change.
+The complete two-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `5cfcfcfffd31520c133fec4606d6beff59708376` show that only the three identical setup-action references and version comments changed from v6.2.0 in the CI workflow; the other changed file updates the team-memory workflow's App-token action pin as documented on [Java Debug Server](Java-Debug-Server#repository-team-memory-workflow). This records configured workflow dependency usage, not an independently observed workflow pass, release, deployment, external action behavior, or debug-server behavior change.
 
-Source: `microsoft/java-debug`, [`.github/workflows/build.yml`, `jobs`](https://github.com/microsoft/java-debug/blob/c95a52bddf3e9fe8415ad96998c3c7855d7af811/.github/workflows/build.yml); [PR #650](https://github.com/microsoft/java-debug/pull/650), source identity `microsoft/java-debug#650:c95a52bddf3e9fe8415ad96998c3c7855d7af811`.
+Source: `microsoft/java-debug`, [`.github/workflows/build.yml`, `jobs`](https://github.com/microsoft/java-debug/blob/f29e0110bc2871d8b3aa0478dd8386b987b1e0c2/.github/workflows/build.yml); [PR #652](https://github.com/microsoft/java-debug/pull/652), source identity `microsoft/java-debug#652:f29e0110bc2871d8b3aa0478dd8386b987b1e0c2`.
 
 ## Java Pack: E2E JDK setup action
 
