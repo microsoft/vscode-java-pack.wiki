@@ -8,6 +8,8 @@ These details concern the integration-test harness in `microsoft/vscode-java-tes
 - **AI features disabled for test launches:** that settings file sets `chat.disableAIFeatures` to `true`. Both launches also pass `--disable-extension` for `GitHub.copilot-chat` and `TypeScriptTeam.jsts-chat-features`. [1]
 - **Explicit language-server Java selection:** when `JAVA_HOME` is nonempty, the generated settings include `java.jdt.ls.java.home` with that value. The Linux, Windows, and macOS CI jobs install Temurin JDK 25 (replacing 21). This records the CI runtime choice, not a minimum Java target for users' projects. [1][2]
 - **Failure-log location:** all three CI jobs collect JDT language-server logs from `.vscode-test/user-data/User/workspaceStorage/*/redhat.java/jdt_ws/.metadata/.log` on failure, rather than the normal OS-specific VS Code user-data location. Use the test-profile path when investigating these integration runs. [2]
+- **Deterministic Maven fixture naming:** the generated integration-test settings set `java.import.maven.projectNameTemplate` to `[artifactId]`. This stabilizes the Maven/JUnit workspace fixture's imported name for the harness; it is not a Test Runner setting imposed on user workspaces. [17]
+- **Coverage-plugin validation:** `CoverageHandlerTest.testGetCoverageDetail` uses the single `IProject` returned by `importProjects("coverage-test")` rather than looking up a workspace project by the fixture-folder name. It requires one imported Java project and nonempty coverage before retaining the positive line/method-number checks. The accompanying Maven fixture uses JUnit Jupiter 5.8.2 and JUnit Platform Suite 1.8.2. These are test assertions and fixture configuration, not production coverage behavior or an independently observed passing run. [18][19]
 
 ## Evidence and scope
 
@@ -15,6 +17,12 @@ Verified against merged source commit `7e2584d2d44804999c3d06a2605e9352782d7e6b`
 
 1. [`test/index.ts`, `main` and both `runTests` calls](https://github.com/microsoft/vscode-java-test/blob/7e2584d2d44804999c3d06a2605e9352782d7e6b/test/index.ts).
 2. [`.github/workflows/build.yml`, `linux`, `windows`, and `darwin` jobs](https://github.com/microsoft/vscode-java-test/blob/7e2584d2d44804999c3d06a2605e9352782d7e6b/.github/workflows/build.yml).
+
+The Maven fixture and coverage-test details were verified at full merged/push-after/source-tip commit `0c87b52069fbca6a8e964ce5e9fd8891bd639ec0`, [PR #1957](https://github.com/microsoft/vscode-java-test/pull/1957), source identity `microsoft/vscode-java-test#1957:0c87b52069fbca6a8e964ce5e9fd8891bd639ec0`. The complete three-file manifest matched the PR changed-file count; all files were compared with base `7593c52d52d1af33b5edea5a2a396d6dda8a33f5`, and PR metadata was rechecked after paging. This establishes final source configuration and assertions, not CI success, release, or deployment.
+
+17. [`test/index.ts`, generated integration-test settings](https://github.com/microsoft/vscode-java-test/blob/0c87b52069fbca6a8e964ce5e9fd8891bd639ec0/test/index.ts).
+18. [`CoverageHandlerTest.java`, `testGetCoverageDetail`](https://github.com/microsoft/vscode-java-test/blob/0c87b52069fbca6a8e964ce5e9fd8891bd639ec0/java-extension/com.microsoft.java.test.plugin.test/src/com/microsoft/java/test/plugin/coverage/CoverageHandlerTest.java).
+19. [`test/test-projects/junit/pom.xml`, JUnit fixture dependencies](https://github.com/microsoft/vscode-java-test/blob/0c87b52069fbca6a8e964ce5e9fd8891bd639ec0/test/test-projects/junit/pom.xml).
 
 ## Repository team-memory workflow and manual recovery
 
