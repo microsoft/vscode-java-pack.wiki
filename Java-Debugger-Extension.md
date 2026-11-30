@@ -48,14 +48,14 @@ This is extension-side tool and guidance behavior, not a claim about Java Debug 
 
 ## Repository team-memory caller
 
-At full merged/source-tip revision `1ee5073f4d9b6e443a85e270cb75ffec6965c4b0`, [`.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-java-debug/blob/1ee5073f4d9b6e443a85e270cb75ffec6965c4b0/.github/workflows/team-memory-post-merge.yml) queues reconciliation through the coordinator repository:
+At full merged/push-after/source-tip revision `eae34d5ebc6e1a1084ec897bedf7f79f40885c2f`, [`.github/workflows/team-memory-post-merge.yml`](https://github.com/microsoft/vscode-java-debug/blob/eae34d5ebc6e1a1084ec897bedf7f79f40885c2f/.github/workflows/team-memory-post-merge.yml) queues reconciliation through the coordinator repository:
 
 - The only trigger is a push to the static `main` filter. The job additionally requires the opt-in variable, the expected source repository, the live default-branch ref, a push event whose workflow revision equals the pushed SHA, and a non-created, non-deleted, non-forced event.
 - Top-level permissions are empty. The job runs on `ubuntu-latest` with a 10-minute timeout.
-- The first step creates a GitHub App token scoped to `microsoft/vscode-java-pack`, requesting repository contents read and Actions write permissions. [PR #1719](https://github.com/microsoft/vscode-java-debug/pull/1719) changes only this step's `actions/create-github-app-token` pin from v3.2.0 to v3.3.0; it does not change the step's inputs or requested permissions.
-- The second step calls `microsoft/IssueLens/.github/actions/queue-team-memory@a81d2d96167fc0e69ac631c2edc85f858e693289`. It supplies the token, coordinator repository `microsoft/vscode-java-pack`, workflow `team-memory-coordinator.yml`, ref `main`, and source repository/run plus push-before/push-after metadata.
+- The first step creates a GitHub App token scoped to `microsoft/vscode-java-pack`, requesting repository contents read and Actions write permissions. [PR #1734](https://github.com/microsoft/vscode-java-debug/pull/1734) changes only this step's `actions/create-github-app-token` pin from v3.3.0 (`64ab729a6294000f5aa4a4bc0b73d1f32bc45510`) to v3.4.0 (`f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc`); its inputs and requested permissions remain unchanged.
+- The second step calls `microsoft/IssueLens/.github/actions/queue-team-memory@61a9e9a5ff2f9514a3bdd351a0721235cd0a2813`. It supplies the token, coordinator repository `microsoft/vscode-java-pack`, workflow `team-memory-coordinator.yml`, ref `main`, and source repository/run plus push-before/push-after metadata.
 
-These are source-backed caller and token-scope facts, not verification of the external actions, App installation readiness, a successful coordinator run, release, or deployment. PR #1719 also updates the separate CI workflow's `actions/setup-java` pin while retaining JDK 21/Temurin and the existing build/test flow; that dependency refresh does not change debugger behavior or the documented validation entry points. Source identity: `microsoft/vscode-java-debug#1719:1ee5073f4d9b6e443a85e270cb75ffec6965c4b0`.
+These are source-backed caller and token-scope facts, not verification of the external actions, App installation readiness, a successful coordinator run, release, or deployment. PR #1734 also updates the separate CI workflow's `actions/setup-java` pin while retaining JDK 21/Temurin and the existing build/test flow; that dependency refresh does not change debugger behavior or the documented validation entry points. Source identity: `microsoft/vscode-java-debug#1734:eae34d5ebc6e1a1084ec897bedf7f79f40885c2f`.
 
 ## Repository issue-loop caller
 

@@ -28,11 +28,11 @@ Sources: `microsoft/vscode-java-debug`, [`.azure-pipelines/ci.yml`](https://gith
 
 ## Java Debugger Extension: CI JDK setup action
 
-At full merged/source-tip commit `d54fa437b41b8f430de4f97ac79da455e748d4dc`, the Linux, Windows, and macOS jobs in the Java Debugger Extension CI workflow pin `actions/setup-java` v6.2.0 at `77dd5b2ce225ea11469928ac317850245a74ae78`. All three jobs retain JDK 21 with the Temurin distribution and their existing install, lint, package, test, and failure-log steps.
+At full merged/push-after/source-tip commit `eae34d5ebc6e1a1084ec897bedf7f79f40885c2f`, the Linux, Windows, and macOS jobs in the Java Debugger Extension CI workflow pin `actions/setup-java` v6.3.0 at `d1374f8ac74474200d16ef8ecee22c7ae7a51880`. All three jobs retain JDK 21 with the Temurin distribution and their existing install, lint, package, test, and failure-log steps; none configures a `problem-matcher` input.
 
-The complete one-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `e0a2b4042adc5dcb156d9ca3a57153bbc9723fde` show that only the three identical setup-action references and version comments changed from v6.1.0. This records configured CI dependency usage, not an independently observed workflow pass, release, deployment, or debugger behavior change.
+The complete two-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `6a343addf7a9ca96e0ed47b0bfaf53bfca8268a4` show that only the three identical setup-action references and version comments changed from v6.2.0 in the CI workflow; the other changed file updates the team-memory workflow's App-token action pin as documented on [Java Debugger Extension](Java-Debugger-Extension#repository-team-memory-caller). This records configured workflow dependency usage, not an independently observed workflow pass, release, deployment, external action behavior, or debugger behavior change.
 
-Source: `microsoft/vscode-java-debug`, [`.github/workflows/build.yml`, `jobs`](https://github.com/microsoft/vscode-java-debug/blob/d54fa437b41b8f430de4f97ac79da455e748d4dc/.github/workflows/build.yml); [PR #1729](https://github.com/microsoft/vscode-java-debug/pull/1729), source identity `microsoft/vscode-java-debug#1729:d54fa437b41b8f430de4f97ac79da455e748d4dc`.
+Source: `microsoft/vscode-java-debug`, [`.github/workflows/build.yml`, `jobs`](https://github.com/microsoft/vscode-java-debug/blob/eae34d5ebc6e1a1084ec897bedf7f79f40885c2f/.github/workflows/build.yml); [PR #1734](https://github.com/microsoft/vscode-java-debug/pull/1734), source identity `microsoft/vscode-java-debug#1734:eae34d5ebc6e1a1084ec897bedf7f79f40885c2f`.
 
 ## Java Debug Server: CI JDK setup action
 
