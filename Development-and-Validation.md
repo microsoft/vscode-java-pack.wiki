@@ -44,11 +44,11 @@ Source: `microsoft/java-debug`, [`.github/workflows/build.yml`, `jobs`](https://
 
 ## Java Pack: E2E JDK setup action
 
-At full merged/source-tip commit `8792ab96f4454e8ff6667544880a84546e060be6`, the Java Pack E2E workflow pins `actions/setup-java` v6.2.0 at `77dd5b2ce225ea11469928ac317850245a74ae78` in its Java 27, Java 25, and Java 21 setup steps. The existing plan conditions, Temurin distribution, and configured Java versions remain unchanged.
+At full merged/push-after/source-tip commit `3f102ae2cfa585728331c7c618937e0a74c29474`, the Java Pack E2E workflow pins `actions/setup-java` v6.3.0 at `d1374f8ac74474200d16ef8ecee22c7ae7a51880` in its Java 27, Java 25, and Java 21 setup steps. The existing plan conditions, Temurin distribution, and configured Java versions remain unchanged.
 
-The complete one-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `735cbc4e4b7e22c9b0378d40e411d0bc85a6a2cd` show that only the three identical setup-action references and version comments changed from v6.1.0. This records configured E2E dependency usage, not an independently observed workflow pass, release, deployment, or Java support change.
+The complete one-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `fee2c4a79ecee0066ad35862b951b94798a25604` show that only the three identical setup-action references and version comments changed from v6.2.0. This records configured E2E dependency usage, not an independently observed workflow pass, release, deployment, external action behavior, or Java support change.
 
-Source: `microsoft/vscode-java-pack`, [`.github/workflows/e2e-autotest.yml`, `jobs.e2e-test.steps`](https://github.com/microsoft/vscode-java-pack/blob/8792ab96f4454e8ff6667544880a84546e060be6/.github/workflows/e2e-autotest.yml); [PR #1796](https://github.com/microsoft/vscode-java-pack/pull/1796), source identity `microsoft/vscode-java-pack#1796:8792ab96f4454e8ff6667544880a84546e060be6`.
+Source: `microsoft/vscode-java-pack`, [`.github/workflows/e2e-autotest.yml`, `jobs.e2e-test.steps`](https://github.com/microsoft/vscode-java-pack/blob/3f102ae2cfa585728331c7c618937e0a74c29474/.github/workflows/e2e-autotest.yml); [PR #1801](https://github.com/microsoft/vscode-java-pack/pull/1801), source identity `microsoft/vscode-java-pack#1801:3f102ae2cfa585728331c7c618937e0a74c29474`.
 
 ## Java Pack: Java 27 UI validation
 
