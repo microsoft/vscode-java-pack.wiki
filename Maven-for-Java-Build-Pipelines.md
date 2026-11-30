@@ -17,9 +17,9 @@ The complete three-file PR inventory and each pipeline file before and after the
 
 ## GitHub Actions UI-test workflow
 
-At full merged/push-after/source-tip commit `8b5583c8ecaa3d548581d9afa746f98b29d52446`, [`.github/workflows/ci.yml`, `jobs.build.steps` and `jobs.autotest.steps`](https://github.com/microsoft/vscode-maven/blob/8b5583c8ecaa3d548581d9afa746f98b29d52446/.github/workflows/ci.yml) pins `actions/setup-java` v6.2.0 at `77dd5b2ce225ea11469928ac317850245a74ae78` for both Temurin JDK 25 setup steps. [PR #1236](https://github.com/microsoft/vscode-maven/pull/1236) changes only those two action references and version comments from v6.1.0; the configured JDK version, distribution, build matrix, and build/autotest steps remain unchanged.
+At full merged/push-after/source-tip commit `06e1cad495379a77c4b3caaad1222fa7b0e66221`, [`.github/workflows/ci.yml`, `jobs.build.steps` and `jobs.autotest.steps`](https://github.com/microsoft/vscode-maven/blob/06e1cad495379a77c4b3caaad1222fa7b0e66221/.github/workflows/ci.yml) pins `actions/setup-java` v6.3.0 at `d1374f8ac74474200d16ef8ecee22c7ae7a51880` for both Temurin JDK 25 setup steps. [PR #1239](https://github.com/microsoft/vscode-maven/pull/1239) changes only those two action references and version comments from v6.2.0; the configured JDK version, distribution, build matrix, and build/autotest steps remain unchanged.
 
-The complete one-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `035cd0c63b0d867259fd74421573f02970794ba7` and final-source verification at the merged revision support these findings. This records configured workflow dependency usage, not an independently observed workflow pass, release, deployment, or product Java requirement. Source identity: `microsoft/vscode-maven#1236:8b5583c8ecaa3d548581d9afa746f98b29d52446`.
+The complete two-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `2eff742d5b548b562c7f30d3f20e0f75fb3b138a`, final-source verification at the merged revision, and unchanged PR metadata after manifest paging support these findings. This records configured workflow dependency usage, not an independently observed workflow pass, external action behavior, release, deployment, or product Java requirement. Source identity: `microsoft/vscode-maven#1239:06e1cad495379a77c4b3caaad1222fa7b0e66221`.
 
 ## IssueLens issue-triage workflow
 
@@ -43,6 +43,10 @@ At `d83e339b4a1cbeb7ba3f39fbabce179786909a23` ([PR #1224](https://github.com/mic
 The historical [maintenance documentation, “Maintenance and provenance”](https://github.com/microsoft/vscode-maven/blob/c37fc025c09d6bb906158cd706a9ffdb63b78055/.github/issuelens/team-memory.md) records the shared-wiki requirement for paired destination/base checks and conflict reconciliation. Its description of source-local concurrency belongs to the superseded direct-caller configuration, not the dispatch-only workflow above.
 
 The complete PR #1224 inventory contains only this workflow; its full patch and file at the merged/source-tip SHA above were inspected, and PR base/head/merge metadata was rechecked after paging. These findings establish caller configuration, not external action internals, coordinator queue admission, delivery guarantees, installed App permissions, credential availability, or successful hosted execution. An accepted dispatch or merge alone does not establish wiki publication. No tests were run here, and no release or deployment state is implied.
+
+### Current coordinator-token action pin
+
+At full merged/push-after/source-tip commit `06e1cad495379a77c4b3caaad1222fa7b0e66221`, [`.github/workflows/team-memory-post-merge.yml`, `jobs.dispatch.steps`](https://github.com/microsoft/vscode-maven/blob/06e1cad495379a77c4b3caaad1222fa7b0e66221/.github/workflows/team-memory-post-merge.yml) pins `actions/create-github-app-token` v3.4.0 at `f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc`. [PR #1239](https://github.com/microsoft/vscode-maven/pull/1239) changes only that action reference and version comment from v3.3.0. The client-ID/private-key inputs, owner, `vscode-java-pack` repository restriction, requested Contents-read and Actions-write permissions, and subsequent queue action remain unchanged. This is source configuration, not proof of token issuance, coordinator admission, wiki publication, or external action behavior. Source identity: `microsoft/vscode-maven#1239:06e1cad495379a77c4b3caaad1222fa7b0e66221`.
 
 ## Evidence
 
