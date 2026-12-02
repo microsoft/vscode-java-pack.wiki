@@ -1,5 +1,18 @@
 # Java Test Runner
 
+## JUnit 4 labeled single-method result mapping
+
+At full merged/push-after/source-tip commit `22a9fcb24f1ab68cc2b4bc5b8268cbd5375a3ed0`, [microsoft/vscode-java-test PR #1961](https://github.com/microsoft/vscode-java-test/pull/1961) changes the TypeScript JUnit result analyzer so a JUnit 4 runner's labeled run of one triggered method is not dropped when no enclosing suite places it.
+
+- After ordinary ID lookup and incomplete-suite placement fail, `JUnitRunnerResultAnalyzer.enlistLabeledMethodRunToTestMapping` handles only `TestKind.JUnit` IDs whose method portion has a `[` label. It removes the label to find the triggered method, requires that parent to be a method-level test item, and creates or updates an invocation beneath it through the existing dynamic-method mapping path. This maps results such as `shouldPass[config]` to an invocation of the requested `shouldPass` method.
+- Suite placement still takes precedence. In particular, labeled `Parameterized` runs already assigned beneath suites such as `[0]` are left in those suites rather than remapped under the triggered method.
+- Source tests assert both the previously dropped labeled single-method result and the unchanged parameterized-suite path. These are source-verified assertions, not an independently observed passing test run, release, or deployment.
+
+The complete two-file manifest matched the PR changed-file count; implementation and tests were compared with parent `b16ac1151bb59dad6e8c467467d4db406f935193`, and PR metadata was rechecked after manifest paging. Source identity: `microsoft/vscode-java-test#1961:22a9fcb24f1ab68cc2b4bc5b8268cbd5375a3ed0`.
+
+27. [`src/runners/junitRunner/JUnitRunnerResultAnalyzer.ts`, `enlistToTestMapping` and `enlistLabeledMethodRunToTestMapping`](https://github.com/microsoft/vscode-java-test/blob/22a9fcb24f1ab68cc2b4bc5b8268cbd5375a3ed0/src/runners/junitRunner/JUnitRunnerResultAnalyzer.ts).
+28. [`test/suite/JUnitAnalyzer.test.ts`, labeled single-method and parameterized-suite regression cases](https://github.com/microsoft/vscode-java-test/blob/22a9fcb24f1ab68cc2b4bc5b8268cbd5375a3ed0/test/suite/JUnitAnalyzer.test.ts).
+
 ## Integration-test environment and diagnostics
 
 These details concern the integration-test harness in `microsoft/vscode-java-test`, not settings imposed on users' test projects.
