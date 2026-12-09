@@ -1,5 +1,14 @@
 # Java Test Runner
 
+## Bundled JUnit 5 manifest and build-only minifier
+
+At full merged/push-after/source-tip commit `ab19abf391d5352cd971af480646486ed573900d`, [microsoft/vscode-java-test PR #1965](https://github.com/microsoft/vscode-java-test/pull/1965) synchronizes six JUnit 5 entries in the extension manifest from 5.14.4/Platform 1.14.4 to 5.14.5/Platform 1.14.5: Jupiter API, engine, and params, plus Platform commons, engine, and launcher. The separately listed JUnit 6.0.1 artifacts and other 5.14.4/1.14.4 entries remain unchanged, so do not infer a uniform bundle-wide version upgrade. The same PR updates the indirect development dependency `terser` from 5.50.0 to 5.51.4 in `package-lock.json`; it does not add `terser` as an extension runtime dependency or establish a release, deployment, or successful validation run.
+
+The complete two-file manifest matched the PR changed-file count. Exact patches for `package.json` and the oversized lockfile were inspected, final package-file blob identities were verified at the merged revision, and PR metadata was rechecked after paging. Source identity: `microsoft/vscode-java-test#1965:ab19abf391d5352cd971af480646486ed573900d`.
+
+29. [`package.json`, `contributes.javaExtensions`](https://github.com/microsoft/vscode-java-test/blob/ab19abf391d5352cd971af480646486ed573900d/package.json).
+30. [`package-lock.json`, `node_modules/terser`](https://github.com/microsoft/vscode-java-test/blob/ab19abf391d5352cd971af480646486ed573900d/package-lock.json).
+
 ## JUnit 4 labeled single-method result mapping
 
 At full merged/push-after/source-tip commit `22a9fcb24f1ab68cc2b4bc5b8268cbd5375a3ed0`, [microsoft/vscode-java-test PR #1961](https://github.com/microsoft/vscode-java-test/pull/1961) changes the TypeScript JUnit result analyzer so a JUnit 4 runner's labeled run of one triggered method is not dropped when no enclosing suite places it.
