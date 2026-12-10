@@ -1,5 +1,14 @@
 # Java Test Runner
 
+## Development glob dependency resolution
+
+At full merged/push-after/source-tip commit `491678fe3cba30397aac937ef57b8e003716b926`, [microsoft/vscode-java-test PR #1959](https://github.com/microsoft/vscode-java-test/pull/1959) updates the direct development dependency `glob` from `^13.0.6` to `^14.0.6`. The lockfile resolves `glob` 14.0.6 and updates related resolutions, including top-level `minimatch` from 11.0.1 to 11.0.10 and `path-scurry` from 2.0.2 to 3.0.3. The manifest's production `dependencies` are unchanged, so this does not add `glob` as an extension runtime dependency or establish a release, deployment, or successful validation run.
+
+The complete two-file manifest matched the PR changed-file count. `package.json` was compared before and after the merge; the oversized lockfile's exact PR patch was inspected, and both final blob identities were verified at the merged revision. Source identity: `microsoft/vscode-java-test#1959:491678fe3cba30397aac937ef57b8e003716b926`.
+
+31. [`package.json`, `devDependencies.glob`](https://github.com/microsoft/vscode-java-test/blob/491678fe3cba30397aac937ef57b8e003716b926/package.json).
+32. [`package-lock.json`, `node_modules/glob`, `node_modules/minimatch`, and `node_modules/path-scurry`](https://github.com/microsoft/vscode-java-test/blob/491678fe3cba30397aac937ef57b8e003716b926/package-lock.json).
+
 ## Bundled JUnit 5 manifest and build-only minifier
 
 At full merged/push-after/source-tip commit `ab19abf391d5352cd971af480646486ed573900d`, [microsoft/vscode-java-test PR #1965](https://github.com/microsoft/vscode-java-test/pull/1965) synchronizes six JUnit 5 entries in the extension manifest from 5.14.4/Platform 1.14.4 to 5.14.5/Platform 1.14.5: Jupiter API, engine, and params, plus Platform commons, engine, and launcher. The separately listed JUnit 6.0.1 artifacts and other 5.14.4/1.14.4 entries remain unchanged, so do not infer a uniform bundle-wide version upgrade. The same PR updates the indirect development dependency `terser` from 5.50.0 to 5.51.4 in `package-lock.json`; it does not add `terser` as an extension runtime dependency or establish a release, deployment, or successful validation run.
