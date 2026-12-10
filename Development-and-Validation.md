@@ -34,6 +34,14 @@ The complete two-file PR inventory matched the PR's changed-file count. Full-fil
 
 Source: `microsoft/vscode-java-debug`, [`.github/workflows/build.yml`, `jobs`](https://github.com/microsoft/vscode-java-debug/blob/eae34d5ebc6e1a1084ec897bedf7f79f40885c2f/.github/workflows/build.yml); [PR #1734](https://github.com/microsoft/vscode-java-debug/pull/1734), source identity `microsoft/vscode-java-debug#1734:eae34d5ebc6e1a1084ec897bedf7f79f40885c2f`.
 
+## Java Debugger Extension: CI Node setup action
+
+At full merged/push-after/source-tip commit `8bdd002f0473b85fdb840bfadfa3dd963cbe2852`, the Linux, Windows, and macOS jobs in the Java Debugger Extension CI workflow pin `actions/setup-node` v7.2.0 at `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`. All three jobs retain Node.js 20 and their existing install, lint, package, test, and failure-log steps.
+
+The complete one-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `df3a81c4075d09732b3d4b9cc6a0db1f3507fd81` show that only the three identical setup-action references and version comments changed from v7.1.0. This records configured workflow dependency usage, not an independently observed workflow pass, release, deployment, external action behavior, or debugger behavior change.
+
+Source: `microsoft/vscode-java-debug`, [`.github/workflows/build.yml`, `jobs`](https://github.com/microsoft/vscode-java-debug/blob/8bdd002f0473b85fdb840bfadfa3dd963cbe2852/.github/workflows/build.yml); [PR #1741](https://github.com/microsoft/vscode-java-debug/pull/1741), source identity `microsoft/vscode-java-debug#1741:8bdd002f0473b85fdb840bfadfa3dd963cbe2852`.
+
 ## Java Debug Server: CI JDK setup action
 
 At full merged/push-after/source-tip commit `f29e0110bc2871d8b3aa0478dd8386b987b1e0c2`, the Linux, Windows, and macOS jobs in the Java Debug Server CI workflow pin `actions/setup-java` v6.3.0 at `d1374f8ac74474200d16ef8ecee22c7ae7a51880`. All three jobs retain JDK 21 with the Temurin distribution and their existing Maven verify and Checkstyle steps.
