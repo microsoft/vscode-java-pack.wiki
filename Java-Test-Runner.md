@@ -9,6 +9,13 @@ The complete two-file manifest matched the PR changed-file count. `package.json`
 31. [`package.json`, `devDependencies.glob`](https://github.com/microsoft/vscode-java-test/blob/491678fe3cba30397aac937ef57b8e003716b926/package.json).
 32. [`package-lock.json`, `node_modules/glob`, `node_modules/minimatch`, and `node_modules/path-scurry`](https://github.com/microsoft/vscode-java-test/blob/491678fe3cba30397aac937ef57b8e003716b926/package-lock.json).
 
+Subsequently, at full merged/push-after/source-tip commit `541f3e46501e1eff016cf49e11351e2abbefcc78`, [microsoft/vscode-java-test PR #1962](https://github.com/microsoft/vscode-java-test/pull/1962) raises the direct production dependency range for `minimatch` from `^11.0.1` to `^11.0.10` in `package.json` and the lockfile's root-package dependency mirror. The lockfile had already resolved `node_modules/minimatch` to 11.0.10, so this two-line change raises the declared direct-dependency floor without changing that resolved package entry. It does not establish a release, deployment, or successful validation run.
+
+The complete two-file manifest matched the PR changed-file count; both exact patches were inspected, final blob identities were verified at the merged revision, and PR metadata was rechecked after paging. Source identity: `microsoft/vscode-java-test#1962:541f3e46501e1eff016cf49e11351e2abbefcc78`.
+
+33. [`package.json`, `dependencies.minimatch`](https://github.com/microsoft/vscode-java-test/blob/541f3e46501e1eff016cf49e11351e2abbefcc78/package.json).
+34. [`package-lock.json`, root-package `dependencies.minimatch`](https://github.com/microsoft/vscode-java-test/blob/541f3e46501e1eff016cf49e11351e2abbefcc78/package-lock.json).
+
 ## Bundled JUnit 5 manifest and build-only minifier
 
 At full merged/push-after/source-tip commit `ab19abf391d5352cd971af480646486ed573900d`, [microsoft/vscode-java-test PR #1965](https://github.com/microsoft/vscode-java-test/pull/1965) synchronizes six JUnit 5 entries in the extension manifest from 5.14.4/Platform 1.14.4 to 5.14.5/Platform 1.14.5: Jupiter API, engine, and params, plus Platform commons, engine, and launcher. The separately listed JUnit 6.0.1 artifacts and other 5.14.4/1.14.4 entries remain unchanged, so do not infer a uniform bundle-wide version upgrade. The same PR updates the indirect development dependency `terser` from 5.50.0 to 5.51.4 in `package-lock.json`; it does not add `terser` as an extension runtime dependency or establish a release, deployment, or successful validation run.
