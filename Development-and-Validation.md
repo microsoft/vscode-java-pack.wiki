@@ -50,6 +50,14 @@ The complete two-file PR inventory matched the PR's changed-file count. Full-fil
 
 Source: `microsoft/java-debug`, [`.github/workflows/build.yml`, `jobs`](https://github.com/microsoft/java-debug/blob/f29e0110bc2871d8b3aa0478dd8386b987b1e0c2/.github/workflows/build.yml); [PR #652](https://github.com/microsoft/java-debug/pull/652), source identity `microsoft/java-debug#652:f29e0110bc2871d8b3aa0478dd8386b987b1e0c2`.
 
+## Java Pack: CI and E2E Node setup action
+
+At full merged/push-after/source-tip commit `10cbdeaf85dd06ef82c8328463e52538dae4203b`, the Java Pack CI workflow and the E2E workflow's `build-pack`, `discover`, `e2e-test`, and `analyze` jobs pin `actions/setup-node` v7.2.0 at `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`. All five setup steps retain Node.js 22; the CI and E2E `build-pack` steps also retain their existing npm cache configuration.
+
+The complete two-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `b7465a7f6df805b16869d7bc4b0809f3f25eb81a` show that only the five setup-action references and version comments changed from v7.1.0. This records configured workflow dependency usage, not an independently observed workflow pass, release, deployment, external action behavior, or Java Pack behavior change.
+
+Sources: `microsoft/vscode-java-pack`, [`.github/workflows/ci.yml`](https://github.com/microsoft/vscode-java-pack/blob/10cbdeaf85dd06ef82c8328463e52538dae4203b/.github/workflows/ci.yml) and [`.github/workflows/e2e-autotest.yml`](https://github.com/microsoft/vscode-java-pack/blob/10cbdeaf85dd06ef82c8328463e52538dae4203b/.github/workflows/e2e-autotest.yml); [PR #1806](https://github.com/microsoft/vscode-java-pack/pull/1806), source identity `microsoft/vscode-java-pack#1806:10cbdeaf85dd06ef82c8328463e52538dae4203b`.
+
 ## Java Pack: E2E JDK setup action
 
 At full merged/push-after/source-tip commit `3f102ae2cfa585728331c7c618937e0a74c29474`, the Java Pack E2E workflow pins `actions/setup-java` v6.3.0 at `d1374f8ac74474200d16ef8ecee22c7ae7a51880` in its Java 27, Java 25, and Java 21 setup steps. The existing plan conditions, Temurin distribution, and configured Java versions remain unchanged.
