@@ -1,5 +1,13 @@
 # Java Test Runner
 
+## Semver lockfile resolutions
+
+At full merged/push-after/source-tip commit `049bef248c113ed500317f5fb0ca834a57c15e87`, [microsoft/vscode-java-test PR #1966](https://github.com/microsoft/vscode-java-test/pull/1966) updates only `package-lock.json`: the top-level development resolution of `semver` changes from 7.7.4 to 7.8.6, while the nested `vscode-languageclient` resolution changes from 6.3.1 to 6.3.2. No package-manifest dependency constraint changed, so this does not establish a new direct dependency, release, deployment, or successful validation run.
+
+The complete one-file manifest matched the PR changed-file count; its exact patch was inspected, the final lockfile blob matched the merged revision, and PR metadata was rechecked after paging. Source identity: `microsoft/vscode-java-test#1966:049bef248c113ed500317f5fb0ca834a57c15e87`.
+
+35. [`package-lock.json`, `node_modules/semver` and `node_modules/vscode-languageclient/node_modules/semver`](https://github.com/microsoft/vscode-java-test/blob/049bef248c113ed500317f5fb0ca834a57c15e87/package-lock.json).
+
 ## Development glob dependency resolution
 
 At full merged/push-after/source-tip commit `491678fe3cba30397aac937ef57b8e003716b926`, [microsoft/vscode-java-test PR #1959](https://github.com/microsoft/vscode-java-test/pull/1959) updates the direct development dependency `glob` from `^13.0.6` to `^14.0.6`. The lockfile resolves `glob` 14.0.6 and updates related resolutions, including top-level `minimatch` from 11.0.1 to 11.0.10 and `path-scurry` from 2.0.2 to 3.0.3. The manifest's production `dependencies` are unchanged, so this does not add `glob` as an extension runtime dependency or establish a release, deployment, or successful validation run.
