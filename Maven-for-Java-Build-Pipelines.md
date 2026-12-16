@@ -21,6 +21,14 @@ At full merged/push-after/source-tip commit `06e1cad495379a77c4b3caaad1222fa7b0e
 
 The complete two-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `2eff742d5b548b562c7f30d3f20e0f75fb3b138a`, final-source verification at the merged revision, and unchanged PR metadata after manifest paging support these findings. This records configured workflow dependency usage, not an independently observed workflow pass, external action behavior, release, deployment, or product Java requirement. Source identity: `microsoft/vscode-maven#1239:06e1cad495379a77c4b3caaad1222fa7b0e66221`.
 
+### Current Node setup action pin
+
+At full merged/push-after/source-tip commit `57e9a8f0028b0ddd249b9965a290e6f9ec5fad7e`, the UI-test workflow's `build`, `list-plans`, and `autotest` jobs and the unit-test workflow's `unit` job pin `actions/setup-node` v7.2.0 at `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`. The UI-test jobs retain Node.js 22, while the unit-test job retains Node.js 20; their existing matrices and subsequent build, plan-discovery, autotest, and unit-test steps remain unchanged.
+
+The complete two-file PR inventory matched the PR's changed-file count. Full-file comparisons against parent `3e6f6f6d1ebd11b2d5566875929f11187908139b` show that only the four setup-action references and version comments changed from v7.1.0. This records configured workflow dependency usage, not an independently observed workflow pass, external action behavior, release, deployment, or product Node.js requirement.
+
+Sources: `microsoft/vscode-maven`, [`.github/workflows/ci.yml`](https://github.com/microsoft/vscode-maven/blob/57e9a8f0028b0ddd249b9965a290e6f9ec5fad7e/.github/workflows/ci.yml) and [`.github/workflows/unit-tests.yml`](https://github.com/microsoft/vscode-maven/blob/57e9a8f0028b0ddd249b9965a290e6f9ec5fad7e/.github/workflows/unit-tests.yml); [PR #1247](https://github.com/microsoft/vscode-maven/pull/1247), source identity `microsoft/vscode-maven#1247:57e9a8f0028b0ddd249b9965a290e6f9ec5fad7e`.
+
 ## IssueLens issue-triage workflow
 
 At full merged/source-tip commit `d6bba3ecc0a3f65411e13f13b7d7b990508eff80`, [`.github/workflows/issuelens-run.yml` — `jobs.triage.steps`](https://github.com/microsoft/vscode-maven/blob/d6bba3ecc0a3f65411e13f13b7d7b990508eff80/.github/workflows/issuelens-run.yml) pins `microsoft/IssueLens/.github/actions/issuelens` to immutable commit `c431d42dddf4e6bf20329b0ac96dbd8a4bf04006` with `request-type: issue-loop`. [PR #1234](https://github.com/microsoft/vscode-maven/pull/1234) replaces the moving `main` reference introduced by PR #1228; it changes only this action reference, leaving the workflow triggers, permissions, concurrency, inputs, and job settings unchanged. This issue-triage invocation remains separate from the dispatch-only team-memory workflow below. Source identity: `microsoft/vscode-maven#1234:d6bba3ecc0a3f65411e13f13b7d7b990508eff80`.
